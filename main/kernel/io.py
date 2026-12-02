@@ -58,11 +58,11 @@ class IOClass:
         # Open input static dataset 
         self.STATIC = xr.open_dataset(os.path.join(data_path,'static',static_netcdf), decode_coords = "all")
 
-        # Select spatial extent from config.py
+        # Select spatial extent from config.py (Note: descending 'y' co-ordinates)
         if spatial_subset == True:
-            self.STATIC = self.STATIC.sel(y = slice(y_min,y_max), x = slice(x_min,x_max))
+            self.STATIC = self.STATIC.sel(y = slice(y_max,y_min), x = slice(x_min,x_max))
 
-        # Select spatial nodes based on a shapefile mask in
+        # Select spatial nodes based on a shapefile mask
         if spatial_mask == True:
             with fiona.open(os.path.join(data_path,'output/SHP/',output_shapefile), "r") as shp:
                 geoms = [feature["geometry"] for feature in shp]
@@ -144,9 +144,9 @@ class IOClass:
         # Open input illumination dataset
         self.ILLUMINATION = xr.open_dataset(os.path.join(data_path,'illumination',illumination_netcdf))
 
-        # Select spatial extent from config.py
+        # Select spatial extent from config.py (Note: descending 'y' co-ordinates)
         if spatial_subset == True:
-            self.ILLUMINATION = self.ILLUMINATION.sel(y = slice(y_min,y_max), x = slice(x_min,x_max))
+            self.ILLUMINATION = self.ILLUMINATION.sel(y = slice(y_max,y_min), x = slice(x_min,x_max))
 
         return self.ILLUMINATION
     
