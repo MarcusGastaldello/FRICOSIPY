@@ -186,7 +186,7 @@ def create_meteo_input(csv_file, meteo_file, station_altitude, data_path, start_
 
     # Annual Precipitation Anomaly [-]
     if 'PRECIPITATION_ANOMALY' in df.columns:
-        print(f"\t 'PRECIPITATION_ANOMALY' - Precipitation Anomaly [-]         Min: {np.round(df['PRECIPITATION_ANOMALY'].min(),2)} -- Max: {np.round(df['PRECIPITATION_ANOMALY'].max(),2)}")
+        print(f"\t 'PRECIPITATION_ANOMALY' - Precipitation Anomaly [-]     Min: {np.round(df['PRECIPITATION_ANOMALY'].min(),2)} -- Max: {np.round(df['PRECIPITATION_ANOMALY'].max(),2)}")
         PRECIPITATION_ANOMALY = np.asarray(df['PRECIPITATION_ANOMALY'].apply(pd.to_numeric, errors='coerce'), dtype = np.float32)
         add_variable_along_time(ds, PRECIPITATION_ANOMALY, 'PRECIPITATION_ANOMALY', '-', 'Annual Precipitation Anomaly')
 
