@@ -96,7 +96,7 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
 
     $$
-    t^* = 
+    \rho_{\text{ fresh snow}} = 
     \begin{cases} 
     t^*_{\text{wet}}, & T_s = 0^\circ \text{C} \\ 
     t^*_{\text{dry}} + K \left[ \max(T_s, T_{\text{max}, t^*}) \right], & T_s < 0^\circ \text{C} 
@@ -104,6 +104,7 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
     $$
 
     </div>
+    <small>where $\rho_{\text{ min}} = 80$ kg m$^{-3}$ is the minimum fresh snow density (default value). </small>
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
