@@ -38,7 +38,7 @@ def densification(GRID,dt,accumulation):
 # ==================== #
 
 @njit
-def method_Boone(GRID,dt):
+def method_Anderson(GRID,dt):
     """ Densification based on overburden pressure and snow thermal metamorphosis
         after Anderson (1976)
 
@@ -118,12 +118,6 @@ def method_Ligtenberg(GRID,dt,accumulation):
         Output:
                     rho (z)          ::    Layer density (updated) [kg m-3]
     """
-
-    # Constants
-    g = 9.81 # gravitational acceleration [m s-2]
-    R = 8.314 # universal gas constant [J mol-1]
-    Ec = 60e3 # creep by lattice diffusion activation energy [J mol-1]
-    Eg = 42.4e3 # grain growth activation energy [J mol-1]
 
     # Extract variables:
     rho = np.asarray(GRID.get_density())
