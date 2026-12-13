@@ -106,6 +106,15 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
     </div>
     <small>where $\rho_{\text{ min}} = 80$ kg m$^{-3}$ is the minimum fresh snow density (default value). </small>
 
+---
+
+!!! note
+
+    The advanced [Vionnet et al. (2012)](https://doi.org/10.5194/gmd-5-773-2012) and [Schmucki et al. (2014)](https://doi.org/10.1016/j.coldregions.2013.12.004) fresh snow density parameterisations can produce extremely low density fresh snow layers during cold conditions with low wind speeds. While physically accurate, these can cause stability issues in the *FRICOSIPY* model, therefore the user is reccomended to adjust the 'minimum_fresh_snow_density' parameter if these problems are encountered.
+    
+    
+    `station_altitude` parameter in the `parameters.py` file.
+
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
 ## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Percolation & Refreezing
