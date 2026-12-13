@@ -221,7 +221,7 @@ class IOClass:
 
         ## (Multi-layer Subsurface Model):
         self.RESULT.attrs['Precipitation_method'] = precipitation_method
-        self.RESULT.attrs['Snow_density_method'] = snow_density_method
+        self.RESULT.attrs['Fresh_snow_density_method'] = fresh_snow_density_method
         self.RESULT.attrs['Thermal_conductivity_method'] = thermal_conductivity_method
         self.RESULT.attrs['Specific_heat_method'] = specific_heat_method
         self.RESULT.attrs['Standard_percolation_method'] = standard_percolation_method
@@ -260,8 +260,10 @@ class IOClass:
         self.RESULT.attrs['Surface_emission_coeff'] = surface_emission_coeff
 
         # Model Parameters (Parameterisation-specific):
-        if snow_density_method == 'constant':
+        if fresh_snow_density_method == 'constant':
             self.RESULT.attrs['Constant_fresh_snow_density'] = constant_fresh_snow_density
+        else:
+            self.RESULT.attrs['Minimum_fresh_snow_density'] = minimum_fresh_snow_density
         if albedo_method == 'Bougamont05':
             self.RESULT.attrs['Albedo_decay_timescale_wet_snow_surface'] = albedo_decay_timescale_wet
             self.RESULT.attrs['Albedo_decay_timescale_dry_snow_surface'] = albedo_decay_timescale_dry
@@ -324,8 +326,10 @@ class IOClass:
         self.RESULT.attrs['Atmouspheric_Pressure'] = Atm_Pressure
         self.RESULT.attrs['R_watervapour'] = R_watervapour
         self.RESULT.attrs['R_dryair'] = R_dryair
+        self.RESULT.attrs['Lattice diffusion activation energy'] = Ec
+        self.RESULT.attrs['Grain growth activation energy'] = Eg
         self.RESULT.attrs['Optical_depth'] = optical_depth
-        self.RESULT.attrs['exp_aerosol'] = exp_aerosol
+        self.RESULT.attrs['Exp_aerosol'] = exp_aerosol
         self.RESULT.attrs['Stefan-Boltzmann_constant'] = sigma
         self.RESULT.attrs['Zero_temperature'] = zero_temperature
 
