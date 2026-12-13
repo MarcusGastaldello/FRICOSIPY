@@ -309,37 +309,7 @@ $$
 
 ### Thermal Conductivitiy Parameterisations
 
-??? "**$(i)$ Bulk-volumetric**"
-
-    <br> 
-    The bulk-volumetric method is the default approach of the original *COSIPY* model. Thermal conductivity $(k)$ is calculated as a volumetrically-weighted sum of reference values for ice, water and air.
-    
-    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
-    $$
-    k (\phi) = k_{\:i} \: \phi_{\:i} + k_{\:w} \: \phi_{\:w} + k_{\:a} \: \phi_{\:a}
-    $$
-    </div>
-    <small>where $k_{\:i}$ = 2.22, $k_{\:w}$ = 0.55 & $k_{\:a}$ = 0.024 W m$^{-1}$ are the reference thermal conductivities and $\phi_{\:i}$,$\phi_{\:w}$ & $\phi_{\:a}$ are the volumetric fractions of ice, water and air respectively. </small>
-    
----
-
-??? "**$(ii)$ Sturm (1997)**"
-
-    <br> 
-    Using the parameterisation of [Sturm (1997)](https://doi.org/10.3189/S0022143000002781), thermal conductivity $(k)$ is empirically-derived based on observational data.
-    
-    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
-   
-    $$
-    k (\rho) = 0.138 - 1.01 \: \rho + 3.233 \: \rho^2
-    $$
-
-    </div>
-    <small>where $\rho$ (kg m$^{-3}$) is the density of subsurface layers. </small>
-    
----
-
-??? "**$(iii)$ Calonne et al. (2019)**"
+??? "**$(i)$ Calonne et al. (2019)**"
 
     <br> 
     Using the parameterisation of [Calonne et al. (2019)](https://doi.org/10.1029/2019GL085228), thermal conductivity $(k)$ is empirically-derived based on 3-dimensional image-based computations.
@@ -364,10 +334,56 @@ $$
     
     </div>
     <small>where $k_{\:i}(T)$ and $k_{\:a}(T)$ are the ice and air thermal conductivity at the temperature T, $k_{\:i}^{\text{ ref}}$ = 2.107 and $k_{\:a}^{\text{ ref}}$ = 0.024 <br> W m$^{-1}$ K$^{-1}$ are the ice and air thermal conductivities at the reference temperature of -3 $^\circ$C, $a$ = 0.02 m$^{3}$ kg$^{-1}$ and $\rho_{\:\text{transition}}$ = 450 kg m $^{-3}$. </small>
+
+---
+
+??? "**$(ii)$ Sturm (1997)**"
+
+    <br> 
+    Using the parameterisation of [Sturm (1997)](https://doi.org/10.3189/S0022143000002781), thermal conductivity $(k)$ is empirically-derived based on observational data.
     
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+   
+    $$
+    k (\rho) = 0.138 - 1.01 \: \rho + 3.233 \: \rho^2
+    $$
+
+    </div>
+    <small>where $\rho$ (kg m$^{-3}$) is the density of subsurface layers. </small>
+    
+---
+
+??? "**$(iii)$ Bulk-volumetric**"
+
+    <br> 
+    The bulk-volumetric method is the default approach of the original *COSIPY* model. Thermal conductivity $(k)$ is calculated as a volumetrically-weighted sum of reference values for ice, water and air.
+    
+    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
+    $$
+    k (\phi) = k_{\:i} \: \phi_{\:i} + k_{\:w} \: \phi_{\:w} + k_{\:a} \: \phi_{\:a}
+    $$
+    </div>
+    <small>where $k_{\:i}$ = 2.22, $k_{\:w}$ = 0.55 & $k_{\:a}$ = 0.024 W m$^{-1}$ are the reference thermal conductivities and $\phi_{\:i}$,$\phi_{\:w}$ & $\phi_{\:a}$ are the volumetric fractions of ice, water and air respectively. </small>
+    
+---
+     
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
 ### Specific Heat Capacity Parameterisations
+
+??? "**$(ii)$ Yen (1981)**"
+
+    <br> 
+    Using the parameterisation of [Yen (1981)](https://apps.dtic.mil/sti/citations/ADA103734), specific heat capacity $(c_p)$ is empirically-derived based on observational data.
+    
+    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
+    $$
+    c_p (T) = 152.2 + 7.122 \: T
+    $$
+    </div>
+    <small>where $T$ is the subsurface layer temperature (K). </small>
+
+---
 
 ??? "**$(i)$ Bulk-volumetric**"
 
@@ -383,18 +399,6 @@ $$
     <small>where $c_{\:p,i}$ = 2050, $c_{\:p,w}$ = 4217 & $c_{\:p,a}$ = 1004.67 J kg$^{-1}$ K$^{-1}$ are the reference specific heat capacities (for constant pressure) and $\phi_{\:i}$,$\phi_{\:w}$ & $\phi_{\:a}$ are the volumetric fractions of ice, water and air respectively. </small>
 
 ---
-
-??? "**$(ii)$ Yen (1981)**"
-
-    <br> 
-    Using the parameterisation of [Yen (1981)](https://apps.dtic.mil/sti/citations/ADA103734), specific heat capacity $(c_p)$ is empirically-derived based on observational data.
-    
-    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
-    $$
-    c_p (T) = 152.2 + 7.122 \: T
-    $$
-    </div>
-    <small>where $T$ is the subsurface layer temperature (K). </small>
     
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
