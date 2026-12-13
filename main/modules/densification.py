@@ -43,12 +43,12 @@ def method_Anderson(GRID,dt):
         after Anderson (1976)
 
         Parameters:
-                    dt                                 ::    Integration time in a model time-step [s]
-                    snow_settling_rate_coeff           ::    Snow settling rate coefficient [s-1]
-                    snow_settling_density_threshold    ::    Snow settling density threshold [kg m-3]
-                    viscosity_temperature_coeff        ::    Snow viscosity temperature coefficient [K-1]
-                    viscosity_density_coeff            ::    Snow viscosity density coefficient [m3 kg-1]
-                    base_snow_viscosity                ::    Base snow viscosity [Pa s]
+                    dt                                  ::    Integration time in a model time-step [s]
+                    snow_settling_rate_coeff            ::    Snow settling rate coefficient [s-1]
+                    snow_settling_density_threshold     ::    Snow settling density threshold [kg m-3]
+                    snow_viscosity_temperature_coeff    ::    Snow viscosity temperature coefficient [K-1]
+                    snow_viscosity_density_coeff        ::    Snow viscosity density coefficient [m3 kg-1]
+                    base_snow_viscosity                 ::    Base snow viscosity [Pa s]
         Input: 
                     GRID             ::    Subsurface GRID variables -->
                     rho (z)          ::    Layer density [kg m-3]
