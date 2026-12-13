@@ -23,7 +23,7 @@ def densification(GRID,dt,accumulation):
 
     densification_allowed = ['Anderson76', 'Ligtenberg11', 'disabled']
     if dry_densification_method == 'Anderson76':
-        method_Boone(GRID,dt)
+        method_Anderson(GRID,dt)
     elif dry_densification_method == 'Ligtenberg11':
         method_Ligtenberg(GRID,dt,accumulation)
     elif densification_method == 'disabled':
