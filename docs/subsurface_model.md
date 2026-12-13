@@ -92,10 +92,15 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
 
     <br>
     Using the parameterisation of [Schmucki et al. (2014)](https://doi.org/10.1016/j.coldregions.2013.12.004) as used in the *SNOWPACK* model, the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$, relative humidity $(RH)$ and wind speed $(V)$:
-    
-    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
+
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+
     $$
-    \rho_{\text{ fresh snow}} = \text{max} \left[ \: 109.0 + 6.0 \: T_a + 26.0 \: V^2 , \rho_{\text{ min}} \: \right]
+    \rho_{\text{ fresh snow}} = 
+    \begin{cases} 
+    t^*_{\text{wet}}, & T_s = 0^\circ \text{C} \\ 
+    t^*_{\text{dry}} + K \left[ \max(T_s, T_{\text{max}, t^*}) \right], & T_s < 0^\circ \text{C} 
+    \end{cases}
     $$
     </div>
     <small>where $\rho_{\text{ min}} = 80$ kg m$^{-3}$ is the minimum fresh snow density (default value). </small>
