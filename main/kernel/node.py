@@ -159,10 +159,8 @@ class Node:
 
     def get_layer_specific_heat(self):
         """ Returns the layer specific heat capacity [J kg-1 K-1] """
-        methods_allowed = ['bulk','Yen81']
-        if specific_heat_method == 'bulk':    
-            specific_heat = self.get_layer_ice_fraction() * specific_heat_ice + self.get_layer_porosity() * specific_heat_air + self.get_layer_liquid_water_content() * specific_heat_water
-        elif specific_heat_method == 'Yen81':
+        methods_allowed = ['Yen81']
+        if specific_heat_method == 'Yen81':
             specific_heat = 152.2 + 7.122 * self.get_layer_temperature()
         else:
             raise ValueError("Specific heat method = \"{:s}\" is not allowed, must be one of {:s}".format(specific_heat_method, ", ".join(methods_allowed)))
@@ -202,11 +200,7 @@ class Node:
    
     def get_layer_thermal_conductivity(self):
         """ Returns the layer thermal conductivity [W m-1 K-1] """
-        methods_allowed = ['bulk','empirical','Sturm97','Calonne19']
-        if thermal_conductivity_method == 'bulk':
-            lam = self.get_layer_ice_fraction() * k_i + self.get_layer_porosity() * k_a + self.get_layer_liquid_water_content() * k_w
-        elif thermal_conductivity_method == 'empirical':
-            lam = 0.021 + 2.5 * np.power((self.get_layer_density()/1000),2)
+        methods_allowed = ['Sturm97','Calonne19']
         elif thermal_conductivity_method == 'Sturm97':
             lam = 0.138 - 1.01e-3 * self.get_layer_density() + 3.23e-6 * np.power((self.get_layer_density()),2)
         elif thermal_conductivity_method == 'Calonne19': 
