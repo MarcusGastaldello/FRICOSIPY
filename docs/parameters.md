@@ -22,7 +22,7 @@ The *FRICOSIPY* model enables the user to customise the parameterisations used t
 | [**Surface albedo**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#albedo-parameterisations) | [Oerlemans & Knap (1998)](https://doi.org/10.3189/S0022143000002574) | [Bougamont et al. (2005)](https://doi.org/10.1029/2005JF000348) | 
 | [**Penetrating radiation**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#penetrating-radiation-parameterisation) | [Bintanja & van den Broeke (1998)](https://doi.org/10.1175/1520-0450(1995)034<0902:TSEBOA>2.0.CO;2) | Disabled | 
 | [**Surface roughness**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#surface-roughness-parameterisation) | [Moelg et al. (2012)](https://doi.org/10.5194/tc-6-1445-2012) | Constant | 
-| [**Saturation vapour pressure**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#saturation-vapour-pressure-parameterisation) | [Sonntag (1994)](https://doi.org/10.1127/metz/3/1994/51) | [Murray (1967)](https://doi.org/10.1175/1520-0450(1967)006<0203:OTCOSV>2.0.CO;2) <br> (*Magnus-Tetens*) | 
+| [**Saturation vapour pressure**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#saturation-vapour-pressure-parameterisation) | [Sonntag (1994)](https://doi.org/10.1127/metz/3/1994/51) | [Murray (1967)](https://doi.org/10.1175/1520-0450(1967)006<0203:OTCOSV>2.0.CO;2) [*Magnus-Tetens*] | 
 | [**Incoming longwave radiation**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#longwave-radiation-parameterisation) | [Konzelmann (1994)](https://doi.org/10.1016/0921-8181(94)90013-2) | *(None)* |
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
@@ -32,8 +32,8 @@ The *FRICOSIPY* model enables the user to customise the parameterisations used t
 | Parameterisation | Default method | Alternative methods |
 |---|---|---|
 | [**Precipitation**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#precipitation) | Standard | [Mattea et al. (2021)](https://doi.org/10.5194/tc-15-3181-2021) |
-| [**Fresh snow density**]() | Constant | [Vionnet et al. (2012) [Crocus]](https://doi.org/10.5194/gmd-5-773-2012) <br> [Schmucki et al. (2014) [SNOWPACK]](https://doi.org/10.1016/j.coldregions.2013.12.004) |
-| [**Thermal conductivity**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#thermal-conductivitiy-parameterisations) | [Calonne et al. (2019)](https://doi.org/10.1029/2019GL085228) | [Sturm (1997)](https://doi.org/10.3189/S0022143000002781) <br> Bulk-volumetric |
+| [**Fresh snow density**]() | Constant | [Vionnet et al. (2012) [Crocus]](https://doi.org/10.5194/gmd-5-773-2012) or <br> [Schmucki et al. (2014) [SNOWPACK]](https://doi.org/10.1016/j.coldregions.2013.12.004) |
+| [**Thermal conductivity**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#thermal-conductivitiy-parameterisations) | [Calonne et al. (2019)](https://doi.org/10.1029/2019GL085228) | [Sturm (1997)](https://doi.org/10.3189/S0022143000002781) or <br> Bulk-volumetric |
 | [**Specific heat capacity**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#specific-heat-capacity-parameterisations) | [Yen (1981)](https://apps.dtic.mil/sti/citations/ADA103734) | Bulk-volumetric |
 | [**Standard percolation**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing) | Bucket | [*Darcy* (Hirashima et al., 2010)](https://doi.org/10.1016/j.coldregions.2010.09.003) |
 | [**Preferential percolation**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#preferential-percolation-parameterisations) | Disabled | [Marchenko et al. (2017)](https://doi.org/10.3389/feart.2017.00016) |
