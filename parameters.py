@@ -79,6 +79,7 @@ surface_roughness_ice = 1.7                     # (Moelg12) Surface roughness le
 surface_roughness_firn = 4.0                    # (Moelg12) Surface roughness length for aged snow [mm]
 surface_roughness_timescale = 0.0026            # (Moelg12) Roughness length timescale [hours]
 constant_fresh_snow_density = 250.              # (Constant - snow_density_method) Constant density of freshly fallen snow [kg m-3]
+minimum_fresh_snow_density = 100.               # (Vionnet12) Minimum density of freshly fallen snow [kg m-3] (low values can cause numerical instability)
 constant_surface_roughness = 0.001              # (Constant - surface_roughness_method) Surface roughness constant [m]
 preferential_percolation_depth = 3.0            # (Marchenko17) Charachteristic preferential percolation depth [m]
 constant_irreducible_water_content = 0.02       # (Constant - irreducible_water_content_method) [-]
