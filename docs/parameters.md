@@ -32,7 +32,7 @@ The *FRICOSIPY* model enables the user to customise the parameterisations used t
 | Parameterisation | Default method | Alternative methods |
 |---|---|---|
 | [**Precipitation**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#precipitation) | Standard | [Mattea et al. (2021)](https://doi.org/10.5194/tc-15-3181-2021) |
-| [**Fresh snow density**]() | Constant | [Vionnet et al. (2012) [Crocus]](https://doi.org/10.5194/gmd-5-773-2012) or <br> [Schmucki et al. (2014) [SNOWPACK]](https://doi.org/10.1016/j.coldregions.2013.12.004) |
+| [**Fresh snow density**]() | Constant | [Vionnet et al. (2012)](https://doi.org/10.5194/gmd-5-773-2012) [Crocus] or <br> [Schmucki et al. (2014)](https://doi.org/10.1016/j.coldregions.2013.12.004) [SNOWPACK]] |
 | [**Thermal conductivity**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#thermal-conductivitiy-parameterisations) | [Calonne et al. (2019)](https://doi.org/10.1029/2019GL085228) | [Sturm (1997)](https://doi.org/10.3189/S0022143000002781) or <br> Bulk-volumetric |
 | [**Specific heat capacity**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#specific-heat-capacity-parameterisations) | [Yen (1981)](https://apps.dtic.mil/sti/citations/ADA103734) | Bulk-volumetric |
 | [**Standard percolation**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing) | Bucket | [*Darcy* (Hirashima et al., 2010)](https://doi.org/10.1016/j.coldregions.2010.09.003) |
