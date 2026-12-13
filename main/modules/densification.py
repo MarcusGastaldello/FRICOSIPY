@@ -55,18 +55,6 @@ def method_Anderson(GRID,dt):
 
     """
 
-    # Constants
-    # Snow Settling Parameters
-    c1 = 2.8e-6 # 2.8x10-6 s-1 (Anderson 1976) 
-    c2 = 0.042 # 4.2x10-2 K-1 (Anderson 1976)
-    c3 = 0.046 # 460 m3 kg-1 (Anderson 1976) 
-    rho0 = 150 # 150 kg m-3 (Anderson 1976)
-    # Snow Viscosity Parameters
-    c4 = 0.081 # 8.1x10-2 K-1 (Boone 2002 | Kojima 1967 | Mellor 1964) 
-    c5 = 0.018 # 1.8x10-2 m3 kg-1 (Boone 2002 | Kojima 1967 | Mellor 1964)
-    # Snow Viscosity Coefficient 
-    eta0 = 3.7e7 # 3.7x10+7 Pa s (Boone 2002 | Kojima 1967 | Mellor 1964)
-
     # Extract variables:
     rho = np.array(GRID.get_density())
     h   = np.array(GRID.get_height())
@@ -77,13 +65,13 @@ def method_Anderson(GRID,dt):
     M_s = np.cumsum(rho * h) - (0.5 * h * rho)
 
     # Viscosity
-    eta = eta0 * np.exp(c4 * (zero_temperature - T) + c5 * rho) 
+    eta = base_snow_viscosity * np.exp(viscosity_temperature_coeff * (zero_temperature - T) + viscosity_density_coeff * rho) 
 
     # Binary mask for snow/ice determination:
     mask = np.where(rho < snow_ice_threshold,1,0)
 
     # Layer density change:
-    drho = mask * (((M_s * 9.81) / eta) + c1 * np.exp(-c2 * (zero_temperature - T) - c3 * np.maximum(0.0, rho - rho0))) * dt * rho
+    drho = mask * (((M_s * 9.81) / eta) + snow_settling_rate_coeff * np.exp(-0.042 * (zero_temperature - T) - 0.046 * np.maximum(0.0, rho - snow_settling_density_threshold))) * dt * rho
 
     # Calculate change in volumetric ice fraction:
     dicf = drho / ice_density
