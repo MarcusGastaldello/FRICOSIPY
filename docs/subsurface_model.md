@@ -77,7 +77,7 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
 ??? "**$(i)$ Vionnet et al. (2012) [Crocus]**"
 
     <br>
-    Using the parameterisation of [Vionnet et al (2012)](https://doi.org/10.5194/gmd-5-773-2012) as used in the *Crocus* model, the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$ and wind speed $(V)$:
+    Using the parameterisation of [Vionnet et al. (2012)](https://doi.org/10.5194/gmd-5-773-2012) as used in the *Crocus* model, the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$ and wind speed $(V)$:
     
     <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
     $$
@@ -88,10 +88,10 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
 
 ---
 
-??? "**$(ii)$ Vionnet et al. (2012) [SNOWPACK]**"
+??? "**$(ii)$ Schmucki et al. (2014) [SNOWPACK]**"
 
     <br>
-    Using the parameterisation of [Vionnet et al (2012)](https://doi.org/10.5194/gmd-5-773-2012), the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$ and wind speed $(V)$:
+    Using the parameterisation of [Schmucki et al. (2014)](https://doi.org/10.1016/j.coldregions.2013.12.004) as used in the *SNOWPACK* model, the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$, relative humidity $(RH)$ and wind speed $(V)$:
     
     <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
     $$
@@ -99,8 +99,6 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
     $$
     </div>
     <small>where $\rho_{\text{ min}} = 80$ kg m$^{-3}$ is the minimum fresh snow density (default value). </small>
-
----
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
@@ -378,9 +376,7 @@ $$
     $$
     </div>
     <small>where $k_{\:i}$ = 2.22, $k_{\:w}$ = 0.55 & $k_{\:a}$ = 0.024 W m$^{-1}$ are the reference thermal conductivities and $\phi_{\:i}$,$\phi_{\:w}$ & $\phi_{\:a}$ are the volumetric fractions of ice, water and air respectively. </small>
-    
----
-     
+         
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
 ### Specific Heat Capacity Parameterisations
@@ -411,8 +407,6 @@ $$
     
     </div>
     <small>where $c_{\:p,i}$ = 2050, $c_{\:p,w}$ = 4217 & $c_{\:p,a}$ = 1004.67 J kg$^{-1}$ K$^{-1}$ are the reference specific heat capacities (for constant pressure) and $\phi_{\:i}$,$\phi_{\:w}$ & $\phi_{\:a}$ are the volumetric fractions of ice, water and air respectively. </small>
-
----
     
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
