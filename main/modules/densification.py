@@ -43,7 +43,12 @@ def method_Anderson(GRID,dt):
         after Anderson (1976)
 
         Parameters:
-                    dt               ::    Integration time in a model time-step [s]
+                    dt                                 ::    Integration time in a model time-step [s]
+                    snow_settling_rate_coeff           ::    Snow settling rate coefficient [s-1]
+                    snow_settling_density_threshold    ::    Snow settling density threshold [kg m-3]
+                    viscosity_temperature_coeff        ::    Snow viscosity temperature coefficient [K-1]
+                    viscosity_density_coeff            ::    Snow viscosity density coefficient [m3 kg-1]
+                    base_snow_viscosity                ::    Base snow viscosity [Pa s]
         Input: 
                     GRID             ::    Subsurface GRID variables -->
                     rho (z)          ::    Layer density [kg m-3]
@@ -90,11 +95,15 @@ def method_Anderson(GRID,dt):
 
 @njit
 def method_Ligtenberg(GRID,dt,accumulation):
-    """ Densification based on in situ measurements of Antarctic snow compaction (used in the EBFM)
+    """ Densification based on in situ measurements of Antarctic snow compaction
         after Arthern et al. 2010 (modified by Ligtenberg et al. 2011)
 
         Parameters:
-                    dt               ::    Integration time in a model time-step [s]
+                    dt                                 ::    Integration time in a model time-step [s]
+                    snow_intercept_regression_coeff    ::    Snow intercept regression coefficient for densities < 550 kg m-3 [-]
+                    snow_gradient_regression_coeff     ::    Snow gradient  regression coefficient for densities < 550 kg m-3 [-]
+                    firn_intercept_regression_coeff    ::    Firn intercept regression coefficient for densities > 550 kg m-3 [-]
+                    firn_gradient_regression_coeff     ::    Firn gradient  regression coefficient for densities > 550 kg m-3 [-]  
         Input:
                     GRID             ::    Subsurface GRID variables -->
                     rho (z)          ::    Layer density [kg m-3]
@@ -122,8 +131,8 @@ def method_Ligtenberg(GRID,dt,accumulation):
     mask = np.where(rho < snow_ice_threshold,1,0)
 
     # Gravitational Constant:
-    C_snow = 0.07 * np.maximum(1.435 - 0.151 * np.log(b) , 0.25)
-    C_firn = 0.03 * np.maximum(2.366 - 0.293 * np.log(b) , 0.25)
+    C_snow = 0.07 * np.maximum(snow_intercept_regression_coeff - snow_gradient_regression_coeff * np.log(b) , 0.25)
+    C_firn = 0.03 * np.maximum(firn_intercept_regression_coeff - firn_gradient_regression_coeff * np.log(b) , 0.25)
     C = np.where(rho < 550, C_snow , C_firn)
 
     # Estimate average temperature using an Exponential Moving Average (EMA):  
