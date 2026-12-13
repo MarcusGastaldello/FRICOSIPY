@@ -23,8 +23,8 @@ saturation_vapour_pressure_method = 'Sonntag94'   # Options: ['Murray67','Sonnta
 # Multi-layer Subsurface Model
 precipitation_method = 'standard'                 # Options: ['standard','Mattea21']
 fresh_snow_density_method = 'constant'            # Options: ['Vionnet12','Schmucki14','constant']
-thermal_conductivity_method = 'Calonne19'         # Options: ['Calonne19','Sturm97']
-specific_heat_method = 'Yen81'                    # Options: ['Yen81']
+thermal_conductivity_method = 'Calonne19'         # Options: ['Calonne19','Sturm97','bulk-volumetric']
+specific_heat_method = 'Yen81'                    # Options: ['Yen81','bulk-volumetric']
 standard_percolation_method = 'bucket'            # Options: ['bucket','Darcy']
 preferential_percolation_method = 'disabled'      # Options: ['Marchenko17','disabled']
 hydraulic_conductivity_method = 'Calonne12'       # Options: ['Shimizu70','Calonne12'] (Darcy only)
