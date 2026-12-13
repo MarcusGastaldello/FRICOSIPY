@@ -285,6 +285,17 @@ class IOClass:
             self.RESULT.attrs['Characteristic_preferential_percolation_depth'] = preferential_percolation_depth
         if irreducible_water_content_method == 'constant':
             self.RESULT.attrs['Constant_irreducible_water_content'] = constant_irreducible_water_content
+        if dry_densification_method == 'Anderson76:
+            self.RESULT.attrs['Snow_settling_rate_coeff'] = snow_settling_rate_coeff
+            self.RESULT.attrs['Snow_settling_density_threshold'] = snow_settling_density_threshold
+            self.RESULT.attrs['Base_snow_viscosity'] = base_snow_viscosity
+            self.RESULT.attrs['Snow_viscosity_temperature_coeff'] = snow_viscosity_temperature_coeff
+            self.RESULT.attrs['Snow_viscosity_density_coeff'] = snow_viscosity_density_coeff
+        elif dry_densification_method == 'Ligtenberg11':
+            self.RESULT.attrs['Snow_intercept_regression_coeff'] = snow_intercept_regression_coeff
+            self.RESULT.attrs['Snow_gradient_regression_coeff'] = snow_gradient_regression_coeff
+            self.RESULT.attrs['Firn_intercept_regression_coeff'] = firn_intercept_regression_coeff
+            self.RESULT.attrs['Firn_gradient_regression_coeff'] = firn_gradient_regression_coeff           
 
         # Subsurface Remeshing Options:    
         self.RESULT.attrs['Minimum_snow_layer_height'] = minimum_snow_layer_height
