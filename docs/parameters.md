@@ -32,7 +32,7 @@ The *FRICOSIPY* model enables the user to customise the parameterisations used t
 | Parameterisation | Default method | Alternative methods |
 |---|---|---|
 | [**Precipitation**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#precipitation) | Standard | [Mattea et al. (2021)](https://doi.org/10.5194/tc-15-3181-2021) |
-| [**Fresh snow density**]() | Constant | [Vionnet et al. (2012)](https://doi.org/10.5194/gmd-5-773-2012) |
+| [**Fresh snow density**]() | Constant | [Vionnet et al. (2012) [Crocus]](https://doi.org/10.5194/gmd-5-773-2012) |
 | [**Thermal conductivity**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#thermal-conductivitiy-parameterisations) | Bulk-volumetric | [Sturm (1997)](https://doi.org/10.3189/S0022143000002781) or <br> [Calonne et al. (2019)](https://doi.org/10.1029/2019GL085228) |
 | [**Specific heat capacity**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#specific-heat-capacity-parameterisations) | Bulk-volumetric | [Yen (1981)](https://apps.dtic.mil/sti/citations/ADA103734) |
 | [**Standard percolation**](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing) | Bucket | [*Darcy* (Hirashima et al., 2010)](https://doi.org/10.1016/j.coldregions.2010.09.003) |
@@ -70,7 +70,7 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `z` | 2.0                              | m | Meteorological data measurement height |
 | `air_temperature_lapse_rate` | -0.006  | °C m$^{-1}$ | Air temperature lapse rate |
 | `air_temperature_offset`   | 0.0       | °C | Air temperature offset |
-| `precipitation_lapse_rate` | 0.0002    | % m$^{-1}$ | Precipitation lapse rate |
+| `precipitation_lapse_rate` | 0.0004    | % m$^{-1}$ | Precipitation lapse rate |
 | `precipitation_multiplier` | 1.0       | – | Multiplicative scaling factor for precipitation data |
 | `minimum_snowfall` | 0.00001           | m | Minimum snowfall per simulation timestep |
 
@@ -87,13 +87,12 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `cloud_transmissivity_coeff_alpha` | 0.233        | – | Cloud transmissivity coefficient alpha |
 | `cloud_transmissivity_coeff_beta` | 0.415         | – | Cloud transmissivity coefficient beta |
 | `cloud_emissivity` | 0.96                         | – | Emissivity of clouds |
-| `LW_emission_constant` | 0.42                     | – | Constant in the longwave emission formula |
+| `clear_sky_emissivity_coeff` | 0.484              | – | Clear sky emissivity coefficient |
 | `subsurface_interpolation_depth_1` | 0.06         | m | First depth for temperature interpolation which is used for calculation of subsurface/ground heat flux |
 | `subsurface_interpolation_depth_2` | 0.10         | m | Second depth for temperature interpolation which is used for calculation of subsurface/ground heat flux |
 | `basal_heat_flux` | 35                            | mW m$^{-2}$ | Basal / Geothermal heat flux |
-| `pore_close_off_density` | 830.0                  | kg m$^{-3}$ | Pore close-off density |
-| `snow_ice_threshold` | 900.0                      | kg m$^{-3}$ | Snow-ice density threshold |
-| `surface_emission_coeff` | 1.0                    | – | Surface emission coefficient for snow/ice |
+| `snow_ice_threshold` | 830.0                      | kg m$^{-3}$ | Snow / ice threshold (pore close-off density) |
+| `surface_emission_coeff` | 0.99                   | – | Surface emission coefficient for snow/ice |
 | `firn_temperature_depth` | 20.0                   | m | Depth at which firn temperature is measured |
 | `grain_size_fresh_snow` | 0.1                     | mm | Grain size of fresh snow |
 
@@ -106,17 +105,18 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `extinction_coeff_snow` | 17.1                    | m$^{-1}$ | *(Bintanja & van den Broeke, 1998)* Extinction coefficient for snow |
 | `extinction_coeff_ice` | 2.5                      | m$^{-1}$ | *(Bintanja & van den Broeke, 1998)* Extinction coefficient for ice |
 | `albedo_decay_timescale` | 22                     | days | *(Oerlemans & Knap, 1998)* Albedo decay timescale (constant) |
-| `albedo_decay_timescale_wet` | 10                 | days | *(Bougamont et al., 2005)* Albedo decay timescale (melting surface) |
+| `albedo_decay_timescale_wet` | 15                 | days | *(Bougamont et al., 2005)* Albedo decay timescale (melting surface) |
 | `albedo_decay_timescale_dry` | 30                 | days | *(Bougamont et al., 2005)* Albedo decay timescale (dry snow surface) |
-| `albedo_decay_timescale_dry_adjustment` | 14      | day K$^{-1}$ | *(Bougamont et al., 2005)* Albedo dry snow decay timescale increase at negative temperatures |
+| `albedo_decay_timescale_dry_adjustment` | 7       | day K$^{-1}$ | *(Bougamont et al., 2005)* Albedo dry snow decay timescale increase at negative temperatures |
 | `albedo_decay_timescale_threshold` | -10.0        | °C | *(Bougamont et al., 2005)* Albedo temperature threshold for dry snow decay timescale increase |
 | `surface_roughness_fresh_snow` | 0.24             | mm | *(Moelg et al., 2012)* Surface roughness length for fresh snow |
 | `surface_roughness_ice` | 1.7                     | mm | *(Moelg et al., 2012)* Surface roughness length for ice |
 | `surface_roughness_firn` | 4.0                    | mm | *(Moelg et al., 2012)* Surface roughness length for aged snow |
 | `surface_roughness_timescale` | 0.0026            | hours | *(Moelg et al., 2012)* Roughness length timescale |
-| `constant_fresh_snow_density` | 250.              | kg m$^{-3}$ | *(Constant - snow_density_method)* Constant density of freshly fallen snow |
+| `constant_fresh_snow_density` | 250               | kg m$^{-3}$ | *(Constant - snow_density_method)* Constant density of freshly fallen snow |
+| `minimum_fresh_snow_density` | 80                 | kg m$^{-3}$ | *(Vionnet et. al., 2012 or Schmucki et al., 2014)* Minimum density of freshly fallen snow |
 | `constant_surface_roughness` | 0.001              | m | *(Constant - surface_roughness_method)* Surface roughness constant |
-| `preferential_percolation_depth` | 3.0            | m | *(Marchenko et al., 2017)* Characteristic preferential percolation depth |
+| `preferential_percolation_depth` | 4.0            | m | *(Marchenko et al., 2017)* Characteristic preferential percolation depth |
 | `constant_irreducible_water_content` | 0.02       | - | *(Constant - irreducible_water_content_method)* Constant irreducible water content |
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
