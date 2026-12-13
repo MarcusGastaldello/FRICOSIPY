@@ -363,30 +363,35 @@ def fricosipy_core(STATIC, METEO, ILLUMINATION, indY, indX, nt):
         # PRECIPITATION
         # ============= #
 
-        # Calc fresh snow density
-        if snow_density_method =='Vionnet12':
-            density_fresh_snow = np.maximum(109.0+6.0*(T2[t]-273.16)+26.0*np.sqrt(U2[t]), 50.0)
-        elif snow_density_method =='constant':
-            density_fresh_snow = constant_fresh_snow_density 
+        # Calculate fresh snow density
+        fresh_snow_density_allowed = ['Vionnet12','Schmucki14','constant']
+        if fresh_snow_density_method =='Vionnet12':
+            fresh_snow_density = np.maximum(109.0+6.0*(T2[t] - 273.16) + 26.0 * np.sqrt(U2[t]), minimum_fresh_snow_density)
+        elif fresh_snow_density_method =='Schmucki14':
+            fresh_snow_density = np.maximum(10.0 ** (3.28 + 0.03 * (T2[t] - 273.16) + (-0.36 if (T2[t] - 273.16) >= -14.0 else 0.0) - 0.75 * np.arcsin(np.sqrt(np.clip(RH2[t] / 100.0, 0.0, 1.0))) + 0.3 * np.log10(np.maximum(U2[t], 2.0))), minimum_fresh_snow_density)
+        elif fresh_snow_density_method =='constant':
+            fresh_snow_density = constant_fresh_snow_density
+        else:
+            raise ValueError("Fresh snow density method = \"{:s}\" is not allowed, must be one of {:s}".format(fresh_snow_density_method, ", ".join(fresh_snow_density_allowed)))
 
         # Derive snowfall [m] and rain rates [m w.e.]
         # Convert total precipitation [mm] to snowfall [m] and rain [m]
-        SNOWFALL = (RRR[t] / 1000.0) * (water_density/density_fresh_snow) * (0.5*(-np.tanh((T2[t] - zero_temperature)) + 1.0))
-        RAIN = (RRR[t] / 1000.0) - SNOWFALL * (density_fresh_snow/water_density)
+        SNOWFALL = (RRR[t] / 1000.0) * (water_density/fresh_snow_density) * (0.5*(-np.tanh((T2[t] - zero_temperature)) + 1.0))
+        RAIN = (RRR[t] / 1000.0) - SNOWFALL * (fresh_snow_density/water_density)
 
         # if snowfall is smaller than the threshold
         if SNOWFALL < minimum_snowfall:
             SNOWFALL = 0.0
 
         # if rainfall is smaller than the threshold
-        if RAIN < minimum_snowfall * (density_fresh_snow / water_density):
+        if RAIN < minimum_snowfall * (fresh_snow_density / water_density):
             RAIN = 0.0
 
         if SNOWFALL > 0.0:
             # Add a new snow node on top
-           GRID.add_fresh_snow(SNOWFALL, density_fresh_snow, np.minimum(float(T2[t]),zero_temperature), int(HYDRO_YEAR[t]), grain_size_fresh_snow)
+            GRID.add_fresh_snow(SNOWFALL, fresh_snow_density, np.minimum(float(T2[t]),zero_temperature), int(HYDRO_YEAR[t]), grain_size_fresh_snow)
         else:
-           GRID.set_fresh_snow_props_update_time(dt)
+            GRID.set_fresh_snow_props_update_time(dt)
 
         # =========== #
         # REMESH GRID
