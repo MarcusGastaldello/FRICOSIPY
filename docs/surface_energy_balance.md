@@ -339,10 +339,10 @@ $$
     \varepsilon_{atm} = \varepsilon_{\text{cs}} \: ( 1 - N^2) + \varepsilon_{\text{clouds}} \: N^2
     $$    
     $$
-    \varepsilon_{cs} = 0.23 + c_{\text{emission}} \left[ \frac{VP_{\text{sat}} \: RH}{T_a} \right]
+    \varepsilon_{cs} = 0.23 + c_{\text{emissivity}} \left[ \frac{VP_{\text{sat}} \: RH}{T_a} \right]
     $$
     </div>
-    <div style="font-size: small; margin-top: 2px; line-height: 1.75;"> where $LW_{in}$ is the derived incoming longwave radiation, $\varepsilon_{\text{atm}}$, $\varepsilon_{\text{cs}}$ and $\varepsilon_{\text{clouds}} = 0.96$ are the atmospheric, clear-sky and cloud emissivities respectively, $N$ is the fractional cloud cover, $RH$ is the relative humidity (%), $VP_{\text{sat}}$ is the saturated vapour pressure (Pa), $T_a$ is the air temperature (K) and $c_{\text{emission}} = 0.4$ is a calibration parameter. </div>
+    <div style="font-size: small; margin-top: 2px; line-height: 1.75;"> where $LW_{in}$ is the derived incoming longwave radiation, $\varepsilon_{\text{atm}}$, $\varepsilon_{\text{cs}}$ and $\varepsilon_{\text{clouds}} = 0.96$ are the atmospheric, clear-sky and cloud emissivities respectively, $N$ is the fractional cloud cover, $RH$ is the relative humidity (%), $VP_{\text{sat}}$ is the saturated vapour pressure (Pa), $T_a$ is the air temperature (K) and $c_{\text{emission}} = 0.484$ is a calibration parameter for the clear-sky emissivity. </div>
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
