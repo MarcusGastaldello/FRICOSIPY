@@ -86,12 +86,12 @@ constant_irreducible_water_content = 0.02       # (Constant - irreducible_water_
 snow_settling_rate_coeff = 2.8e-6               # (Anderson, 1976) Snow settling rate coefficient (default = 2.8e-6)
 snow_settling_density_threshold = 150           # (Anderson, 1976) Snow settling density threshold (default = 150)
 base_snow_viscosity = 3.7e7                     # (Anderson, 1976) Base snow viscosity (default = 3.7e7)
-viscosity_temperature_coeff = 0.081             # (Anderson, 1976) Snow viscosity temperature coefficient (default = 0.081)
-viscosity_density_coeff = 0.018                 # (Anderson, 1976) Snow viscosity density coefficient (default = 0.0018)
-snow_intercept_regression_coeff = 1.042         # (Ligtenberg et al. 2011) Snow intercept regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 1.435 ; default - Kuipers Munneke (Greenland) = 1.042)
-snow_gradient_regression_coeff = 0.0916         # (Ligtenberg et al. 2011) Snow gradient  regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 0.151 ; default - Kuipers Munneke (Greenland) = 0.0916)
-firn_intercept_regression_coeff = 1.734         # (Ligtenberg et al. 2011) Firn intercept regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 2.366 ; default - Kuipers Munneke (Greenland) = 1.734)
-firn_gradient_regression_coeff = 0.2039         # (Ligtenberg et al. 2011) Firn gradient  regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 0.293 ; default - Kuipers Munneke (Greenland) = 0.2039)
+snow_viscosity_temperature_coeff = 0.081        # (Anderson, 1976) Snow viscosity temperature coefficient (default = 0.081)
+snow_viscosity_density_coeff = 0.018            # (Anderson, 1976) Snow viscosity density coefficient (default = 0.0018)
+snow_intercept_regression_coeff = 1.042         # (Ligtenberg et al. 2011) Snow intercept regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 1.435 ; alternative - Kuipers Munneke (Greenland) = 1.042)
+snow_gradient_regression_coeff = 0.0916         # (Ligtenberg et al. 2011) Snow gradient  regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 0.151 ; alternative - Kuipers Munneke (Greenland) = 0.0916)
+firn_intercept_regression_coeff = 1.734         # (Ligtenberg et al. 2011) Firn intercept regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 2.366 ; alternative - Kuipers Munneke (Greenland) = 1.734)
+firn_gradient_regression_coeff = 0.2039         # (Ligtenberg et al. 2011) Firn gradient  regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 0.293 ; alternative - Kuipers Munneke (Greenland) = 0.2039)
 
 # ============================ #
 # SUBSURFACE REMESHING OPTIONS 
