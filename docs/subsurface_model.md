@@ -74,7 +74,21 @@ The *FRICOSIPY* model then uses a linear logistic transfer function based on the
 
 By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is defined by the `fresh_snow_density` parameter. However, the user can also select a more advanced parameterisation to determine a value based on the concurrent meteorological conditions:
 
-??? "**$(i)$ Vionnet et al. (2012)**"
+??? "**$(i)$ Vionnet et al. (2012) [Crocus]**"
+
+    <br>
+    Using the parameterisation of [Vionnet et al (2012)](https://doi.org/10.5194/gmd-5-773-2012) as used in the *Crocus* model, the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$ and wind speed $(V)$:
+    
+    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
+    $$
+    \rho_{\text{ fresh snow}} = \text{max} \left[ \: 109.0 + 6.0 \: T_a + 26.0 \: V^2 , \rho_{\text{ min}} \: \right]
+    $$
+    </div>
+    <small>where $\rho_{\text{ min}} = 80$ kg m$^{-3}$ is the minimum fresh snow density (default value). </small>
+
+---
+
+??? "**$(ii)$ Vionnet et al. (2012) [SNOWPACK]**"
 
     <br>
     Using the parameterisation of [Vionnet et al (2012)](https://doi.org/10.5194/gmd-5-773-2012), the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$ and wind speed $(V)$:
@@ -84,11 +98,11 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
     \rho_{\text{ fresh snow}} = \text{max} \left[ \: 109.0 + 6.0 \: T_a + 26.0 \: V^2 , \rho_{\text{ min}} \: \right]
     $$
     </div>
-    <small>where $\rho_{\text{ min}} = 50$ kg m$^{-3}$ is the minimum fresh snow density. </small>
+    <small>where $\rho_{\text{ min}} = 80$ kg m$^{-3}$ is the minimum fresh snow density (default value). </small>
 
+---
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
-
 
 ## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Percolation & Refreezing
 
