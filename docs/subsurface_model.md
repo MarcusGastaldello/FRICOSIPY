@@ -98,8 +98,8 @@ By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is de
     $$
     \rho_{\text{ fresh snow}} = 
     \begin{cases} 
-    t^*_{\text{wet}}, & T_a \geq -14^\circ \text{C} \\ 
-    t^*_{\text{dry}} + K \left[ \max(T_s, T_{\text{max}, t^*}) \right], & T_a < -14^\circ \text{C} 
+    \text{max} \left[ \: 3.28 + 0.03 \: T_a - 0.36 - 0.75 \: \text{arcsin}(\sqrt{RH}) , \rho_{\text{ min}} \: \right], & T_a \geq -14^\circ \text{C} \\ 
+    \text{max} \left[ \: 3.28 + 0.03 \: T_a - 0.75 \: \text{arcsin}(\sqrt{RH}) , \rho_{\text{ min}} \: \right], & T_a < -14^\circ \text{C} 
     \end{cases}
     $$
 
