@@ -76,7 +76,7 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
-### Physical Processes Parameters
+### Key Physical Processes Parameters
 
 | Parameter | Value | Units | Description |
 |:---|:---:|:---:|---|
