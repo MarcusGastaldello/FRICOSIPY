@@ -251,7 +251,7 @@ class IOClass:
         self.RESULT.attrs['Cloud_transmissivity_coeff_alpha'] = cloud_transmissivity_coeff_alpha
         self.RESULT.attrs['Cloud_transmissivity_coeff_beta'] = cloud_transmissivity_coeff_beta
         self.RESULT.attrs['Clouds_emissivity_constant'] = cloud_emissivity
-        self.RESULT.attrs['Longwave_emission_constant'] = LW_emission_constant
+        self.RESULT.attrs['Clear_sky_emissivity_coeff'] = clear_sky_emissivity_coeff
         self.RESULT.attrs['Subsurface_interpolation_depth_1'] = subsurface_interpolation_depth_1
         self.RESULT.attrs['Subsurface_interpolation_depth_2'] = subsurface_interpolation_depth_2
         self.RESULT.attrs['Basal_heat_flux'] = basal_heat_flux
