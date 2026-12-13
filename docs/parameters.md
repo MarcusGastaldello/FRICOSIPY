@@ -118,9 +118,9 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `constant_surface_roughness` | 0.001              | m | *(Constant - surface_roughness_method)* Surface roughness constant |
 | `preferential_percolation_depth` | 4.0            | m | *(Marchenko et al., 2017)* Characteristic preferential percolation depth |
 | `constant_irreducible_water_content` | 0.02       | - | *(Constant - irreducible_water_content_method)* Constant irreducible water content |
-| `snow_settling_rate_coeff` | $2.8e-6$             | s$^{-1}$ | *(Anderson, 1976)* Snow settling rate coefficient |
+| `snow_settling_rate_coeff` | 2.8 x10$^{-6}$       | s$^{-1}$ | *(Anderson, 1976)* Snow settling rate coefficient |
 | `snow_settling_density_threshold` | 150           | kg m$^{-3}$ | *(Anderson, 1976)* Snow settling density threshold | 
-| `base_snow_viscosity` | $3.7e7$                   | Pa s | *(Anderson, 1976)* Base snow viscosity |
+| `base_snow_viscosity` | 3.7 x10$^{7}$             | Pa s | *(Anderson, 1976)* Base snow viscosity |
 | `viscosity_temperature_coeff` | 0.081             | K$^{-1}$ | *(Anderson, 1976)* Snow viscosity temperature coefficient |
 | `viscosity_density_coeff` | 0.018                 | m$^{3}$ kg$^{-1}$ | *(Anderson, 1976)* Snow viscosity density coefficient |
 
