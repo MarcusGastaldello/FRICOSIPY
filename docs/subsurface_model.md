@@ -457,7 +457,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
 ??? "**$(ii)$ Ligtenberg et al. (2011)**"
 
     <br>
-    The parameterisation of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) is an enhancement of the semi-empirical method of [Arthern et al. (2010)](https://doi.org/10.1029/2009JF001306), based on the processes of sintering and lattice-diffusion creep of consolidated ice, that adds a dependence on the local accumulation rate $(\dot{b})$. It was designed to model firn densification on the Antarctic Ice Sheet (AIS), and is therefore best suited to cold accumulation areas.
+    The parameterisation of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) is an enhancement of the semi-empirical method of [Arthern et al. (2010)](https://doi.org/10.1029/2009JF001306), based on the processes of sintering and lattice-diffusion creep of consolidated ice.
     
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
@@ -465,17 +465,23 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     \frac{d\rho}{dt} = \dot{b} \: \: c_{\text{ lig}} \: g \:(\rho - \rho_{\text{ ice}}) \: \text{exp} \left[-\frac{E_{\text{c}}}{RT} + \frac{E_{\text{g}}}{R\overline{T}} \right]
     $$
     </div>
-    <small> where $C$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
+    <small> where $\dot{b}$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
+
+    that adds a dependence on the local accumulation rate $(\dot{b})$.
+
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
     c_{\text{lig}}(\dot{b}, \rho) = 
     \begin{cases} 
-    MO_{\text{550}} = 0.0991 - 0.0103 \: \ln(\dot{b}, & \rho \lt 550 \text{ kg m}^{-3} \\\\
+    MO_{\text{550}} = 0.0991 - 0.0103 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
     MO_{\text{830}} = 0.0701 - 0.0086 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
     \end{cases}
     $$
     </div>
     <small> where </small>
+
+    that adds a dependence on the local accumulation rate $(\dot{b})$.
 
     !!! note
         The *FRICOSIPY* model determines the accumulation rate ($\dot{b}$) based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. Negative accumulation values (ablation) will simply yield a value of zero for $ln(\dot{b})$.
