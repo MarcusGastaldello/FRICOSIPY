@@ -457,7 +457,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
 ??? "**$(ii)$ Ligtenberg et al. (2011)**"
 
     <br>
-    The parameterisation of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) is an enhancement of the semi-empirical method of [Arthern et al. (2010)](https://doi.org/10.1029/2009JF001306), based on the processes of sintering and lattice-diffusion creep of consolidated ice.
+    The parameterisation of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) is derived from the semi-empirical method of [Arthern et al. (2010)](https://doi.org/10.1029/2009JF001306), which models densification based on the processes of sintering and lattice-diffusion creep of consolidated ice.
     
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
@@ -467,7 +467,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     </div>
     <small> where $\dot{b}$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
 
-    that adds a dependence on the local accumulation rate $(\dot{b})$.
+    The enhancement of Ligtenberg furthers this by adding a dependence on the local accumulation rate $(\dot{b})$.
 
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
@@ -481,7 +481,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     </div>
     <small> where </small>
 
-    that adds a dependence on the local accumulation rate $(\dot{b})$.
+    The Ligtenberg / Arthern method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*).
 
     !!! note
         The *FRICOSIPY* model determines the accumulation rate ($\dot{b}$) based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. Negative accumulation values (ablation) will simply yield a value of zero for $ln(\dot{b})$.
