@@ -467,7 +467,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     </div>
     <small> where $\dot{b}$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
 
-    The enhancement of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) furthers this by adding a a dimensionless tuning ratio ($MO$) that scales the dry-firn compaction rate as a logarithmic function of the mean annual accumulation rate ($\dot{b}$)
+    The enhancement of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) furthers this by adding a dimensionless tuning ratio ($MO$ - modelled to observed densification rates) based on 48  *Antarctic* firn cores that scales the dry-firn compaction rate as a logarithmic function of the mean annual accumulation rate ($\dot{b}$). The tuning ratio MO is based on linear regression 
 
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
@@ -479,9 +479,21 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     \end{cases}
     $$
     </div>
-    <small> where </small>
 
-    The Ligtenberg / Arthern method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*).
+    [Kuipers Munneke et al. (2015)](https://doi.org/10.5194/tc-5-809-2011) found these regression values needed to be recalibrated for the Greenland Ice Sheet (GrIS), therefore the FRICOSIPY model enables the user to calibrate them as modifiable parameters.
+
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+    
+    $$
+    c_{\text{lig}}(\dot{b}, \rho) = 
+    \begin{cases} 
+    MO_{\text{550}} = 0.0991 - 0.0103 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
+    MO_{\text{830}} = 0.0701 - 0.0086 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
+    \end{cases}
+    $$
+    </div>
+
+    Generally, the Ligtenberg / Arthern method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*).
 
     !!! note
         The *FRICOSIPY* model determines the accumulation rate ($\dot{b}$) based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. Negative accumulation values (ablation) will simply yield a value of zero for $ln(\dot{b})$.
