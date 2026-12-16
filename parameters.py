@@ -88,10 +88,10 @@ snow_settling_density_threshold = 150           # (Anderson, 1976) Snow settling
 base_snow_viscosity = 3.7e7                     # (Anderson, 1976) Base snow viscosity (default = 3.7e7)
 snow_viscosity_temperature_coeff = 0.081        # (Anderson, 1976) Snow viscosity temperature coefficient (default = 0.081)
 snow_viscosity_density_coeff = 0.018            # (Anderson, 1976) Snow viscosity density coefficient (default = 0.0018)
-snow_intercept_regression_coeff = 1.042         # (Ligtenberg et al. 2011) Snow intercept regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 1.435 ; alternative - Kuipers Munneke (Greenland) = 1.042)
-snow_gradient_regression_coeff = 0.0916         # (Ligtenberg et al. 2011) Snow gradient  regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 0.151 ; alternative - Kuipers Munneke (Greenland) = 0.0916)
-firn_intercept_regression_coeff = 1.734         # (Ligtenberg et al. 2011) Firn intercept regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 2.366 ; alternative - Kuipers Munneke (Greenland) = 1.734)
-firn_gradient_regression_coeff = 0.2039         # (Ligtenberg et al. 2011) Firn gradient  regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 0.293 ; alternative - Kuipers Munneke (Greenland) = 0.2039)
+MO550_intercept_regression_coeff = 1.042        # (Ligtenberg et al. 2011) MO intercept regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 1.435 ; alternative - Kuipers Munneke (Greenland) = 1.042)
+MO550_gradient_regression_coeff = 0.0916        # (Ligtenberg et al. 2011) MO gradient  regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 0.151 ; alternative - Kuipers Munneke (Greenland) = 0.0916)
+MO830_intercept_regression_coeff = 1.734        # (Ligtenberg et al. 2011) MO intercept regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 2.366 ; alternative - Kuipers Munneke (Greenland) = 1.734)
+MO830_gradient_regression_coeff = 0.2039        # (Ligtenberg et al. 2011) MO gradient  regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 0.293 ; alternative - Kuipers Munneke (Greenland) = 0.2039)
 
 # ============================ #
 # SUBSURFACE REMESHING OPTIONS 
