@@ -442,15 +442,17 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    \frac{d\rho}{dt} = \left[ \frac{M_s g}{\eta} + c_1 \exp \left[ -c_2 \: (T_m - T_s) - c_3 \max \: (0, \rho - \rho_0 \:) \right] \right] \: \rho
+    \frac{d\rho}{dt} = \left[ \frac{M_s g}{\eta} + c_1 \exp \left[ -c_2 \: (T_m - T) - c_3 \max \: (0, \rho - \rho_0 \:) \right] \right] \: \rho
     $$
 
     $$
-    \eta \: (z,t) = \eta_0 \:\: \text{exp} \left[ c_4 \: () + c_5 \: \rho \: \right]
+    \eta \: (z,t) = \eta_0 \:\: \text{exp} \left[ c_4 \: (T_m - T) + c_5 \: \rho \: \right]
     $$
     
     </div>
-    <small>where $M_s$ is the overlying snow mass, $\eta$ is the snow viscosity (kg m$^{-1}$ s$^{-1}$), $T$ is the current layer temperature (K), $T_m = 273.16$ K is the melting point temperature, $\rho$ is the layer density (kg m$^{-3}$), $c_1 = 2.8 \times 10^{-6}$ s$^{-1}$, $c_2 = 0.042$ K$^{-1}$,     $c_3 = .046$ m$^3$ kg$^{-1}$, $c_4 = 0.081$ K$^{-1}$, $c_5 = 0.018$ m$^3$ kg$^{-1}$ and $\eta_0 = 3.7 \times 10^7$kg m$^{-1}$ s$^{-1}$.</small>
+    <small>where $M_s$ is the overlying snow mass, $\eta$ is the snow viscosity (kg m$^{-1}$ s$^{-1}$), $T$ is the current layer temperature (K), $T_m = 273.16$ K is the melting point temperature, $\rho$ is the layer density (kg m$^{-3}$), $c_1 = 2.8 \times 10^{-6}$ s$^{-1}$, $c_2 = 0.042$ K$^{-1}$, $c_3 = 0.046$ m$^3$ kg$^{-1}$, $c_4 = 0.081$ K$^{-1}$, $c_5 = 0.018$ m$^3$ kg$^{-1}$ and $\eta_0 = 3.7 \times 10^7$kg m$^{-1}$ s$^{-1}$.</small>
+
+    Generally, the *Anderson* method is best suited for modelling seasonal alpine or mid-latitude snowpacks; however, it is less effective when used to model the densification of cold firn in polar regions.
     
 ---
 
@@ -496,7 +498,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     Generally, the *Ligtenberg* / *Arthern* method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*); it is conversely less effective when used to model seasonal alpine or mid-latitude snowpacks.
 
     !!! note
-        The *FRICOSIPY* model determines the accumulation rate $(\dot{b})$ based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. Negative accumulation values (ablation) will simply yield a value of zero for $ln(\dot{b})$.
+        The *FRICOSIPY* model determines the accumulation rate $(\dot{b})$ based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. 
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
