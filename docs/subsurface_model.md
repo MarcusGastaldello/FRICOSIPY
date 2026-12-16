@@ -493,10 +493,10 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     $$
     </div>
 
-    Generally, the *Ligtenberg* / *Arthern* method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*).
+    Generally, the *Ligtenberg* / *Arthern* method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*); it is conversely less effective when used to model seasonal alpine or mid-latitude snowpacks.
 
     !!! note
-        The *FRICOSIPY* model determines the accumulation rate ($\dot{b}$) based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. Negative accumulation values (ablation) will simply yield a value of zero for $ln(\dot{b})$.
+        The *FRICOSIPY* model determines the accumulation rate $(\dot{b})$ based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. Negative accumulation values (ablation) will simply yield a value of zero for $ln(\dot{b})$.
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
