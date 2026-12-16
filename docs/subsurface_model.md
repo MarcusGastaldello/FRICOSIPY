@@ -467,12 +467,12 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     </div>
     <small> where $\dot{b}$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
 
-    The enhancement of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) furthers this by adding a dimensionless tuning ratio <br> $(MO$ - modelled to observed densification rates$)$ based on 48  *Antarctic* firn cores that scales the dry-firn compaction rate as a logarithmic function of the mean annual accumulation rate ($\dot{b}$). The tuning ratio MO is based on linear regression 
+    The enhancement of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) furthers this by adding a dimensionless tuning ratio <br> $(MO$ - modelled to observed densification rates$)$ based on 48 firn cores from the Antarctic Ice Sheet (AIS) that scales the dry-firn compaction rate as a logarithmic function of the mean annual accumulation rate $(\dot{b})$. The tuning ratio $(MO)$ is calculated via linear least squares regression with a pair of unique intercept and gradient coefficients for both low and high density firn.
 
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    MO_{\text{AIS}} (\dot{b}, \rho) = 
+    MO_{\text{AIS}} \: (\dot{b}, \rho) = 
     \begin{cases} 
     MO_{\text{550}} = 1.435 - 0.151 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
     MO_{\text{830}} = 2.366 - 0.293 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
@@ -480,12 +480,12 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     $$
     </div>
 
-    [Kuipers Munneke et al. (2015)](https://doi.org/10.5194/tc-5-809-2011) found these regression values needed to be recalibrated for the Greenland Ice Sheet (GrIS), therefore the FRICOSIPY model enables the user to calibrate them as modifiable parameters.
+    [Kuipers Munneke et al. (2015)](https://doi.org/10.5194/tc-5-809-2011) found these regression values needed to be recalibrated for the Greenland Ice Sheet (GrIS), therefore the *FRICOSIPY* model enables the user to calibrate them as modifiable parameters.
 
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    MO_{\text{GrIS}} (\dot{b}, \rho) = 
+    MO_{\text{GrIS}} \: (\dot{b}, \rho) = 
     \begin{cases} 
     MO_{\text{550}} = 1.042 - 0.0916 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
     MO_{\text{830}} = 1.734 - 0.2039 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
