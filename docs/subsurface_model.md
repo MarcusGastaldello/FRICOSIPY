@@ -462,7 +462,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    \frac{d\rho}{dt} = \dot{b} \: \: c_{\text{ lig}} \: g \:(\rho - \rho_{\text{ ice}}) \: \text{exp} \left[-\frac{E_{\text{c}}}{RT} + \frac{E_{\text{g}}}{R\overline{T}} \right]
+    \frac{d\rho}{dt} = \dot{b} \: \: MO \: g \:(\rho - \rho_{\text{ ice}}) \: \text{exp} \left[-\frac{E_{\text{c}}}{RT} + \frac{E_{\text{g}}}{R\overline{T}} \right]
     $$
     </div>
     <small> where $\dot{b}$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
@@ -472,7 +472,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    c_{\text{lig}}(\dot{b}, \rho) = 
+    MO (\dot{b}, \rho) = 
     \begin{cases} 
     MO_{\text{550}} = 0.0991 - 0.0103 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
     MO_{\text{830}} = 0.0701 - 0.0086 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
