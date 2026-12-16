@@ -467,7 +467,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     </div>
     <small> where $\dot{b}$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
 
-    The enhancement of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) furthers this by adding a dimensionless tuning ratio ($MO$ - modelled to observed densification rates) based on 48  *Antarctic* firn cores that scales the dry-firn compaction rate as a logarithmic function of the mean annual accumulation rate ($\dot{b}$). The tuning ratio MO is based on linear regression 
+    The enhancement of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) furthers this by adding a dimensionless tuning ratio <br> $(MO$ - modelled to observed densification rates$)$ based on 48  *Antarctic* firn cores that scales the dry-firn compaction rate as a logarithmic function of the mean annual accumulation rate ($\dot{b}$). The tuning ratio MO is based on linear regression 
 
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
