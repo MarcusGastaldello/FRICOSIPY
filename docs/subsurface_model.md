@@ -472,10 +472,10 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    MO (\dot{b}, \rho) = 
+    MO_{\text{AIS}} (\dot{b}, \rho) = 
     \begin{cases} 
-    MO_{\text{550}} = 0.0991 - 0.0103 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
-    MO_{\text{830}} = 0.0701 - 0.0086 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
+    MO_{\text{550}} = 1.435 - 0.151 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
+    MO_{\text{830}} = 2.366 - 0.293 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
     \end{cases}
     $$
     </div>
@@ -485,15 +485,15 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    c_{\text{lig}}(\dot{b}, \rho) = 
+    MO_{\text{GrIS}} (\dot{b}, \rho) = 
     \begin{cases} 
-    MO_{\text{550}} = 0.0991 - 0.0103 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
-    MO_{\text{830}} = 0.0701 - 0.0086 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
+    MO_{\text{550}} = 1.042 - 0.0916 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
+    MO_{\text{830}} = 1.734 - 0.2039 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
     \end{cases}
     $$
     </div>
 
-    Generally, the Ligtenberg / Arthern method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*).
+    Generally, the *Ligtenberg* / *Arthern* method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*).
 
     !!! note
         The *FRICOSIPY* model determines the accumulation rate ($\dot{b}$) based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. Negative accumulation values (ablation) will simply yield a value of zero for $ln(\dot{b})$.
