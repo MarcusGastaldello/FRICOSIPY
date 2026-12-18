@@ -121,8 +121,12 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `snow_settling_rate_coeff` | 2.8 x10$^{-6}$       | s$^{-1}$ | *(Anderson, 1976)* Snow settling rate coefficient |
 | `snow_settling_density_threshold` | 150           | kg m$^{-3}$ | *(Anderson, 1976)* Snow settling density threshold | 
 | `base_snow_viscosity` | 3.7 x10$^{7}$             | Pa s | *(Anderson, 1976)* Base snow viscosity |
-| `viscosity_temperature_coeff` | 0.081             | K$^{-1}$ | *(Anderson, 1976)* Snow viscosity temperature coefficient |
-| `viscosity_density_coeff` | 0.018                 | m$^{3}$ kg$^{-1}$ | *(Anderson, 1976)* Snow viscosity density coefficient |
+| `snow_viscosity_temperature_coeff` | 0.081        | K$^{-1}$ | *(Anderson, 1976)* Snow viscosity temperature coefficient |
+| `snow_viscosity_density_coeff` | 0.018            | m$^{3}$ kg$^{-1}$ | *(Anderson, 1976)* Snow viscosity density coefficient |
+| `MO550_intercept_regression_coeff` | 1.042        | - | *(Ligtenberg et al., 2011)* MO intercept regression coefficient for densities < 550 kg m-3 |
+| `MO550_gradient_regression_coeff` | 0.0916        | - | *(Ligtenberg et al., 2011)* MO gradient regression coefficient for densities  < 550 kg m-3 |
+| `MO830_intercept_regression_coeff` | 1.734        | - | *(Ligtenberg et al., 2011)* MO intercept regression coefficient for densities > 550 kg m-3 |
+| `MO830_gradient_regression_coeff` | 0.2039        | - | *(Ligtenberg et al., 2011)* MO gradient regression coefficient for densities  > 550 kg m-3 |
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
