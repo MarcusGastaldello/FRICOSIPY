@@ -292,10 +292,10 @@ class IOClass:
             self.RESULT.attrs['Snow_viscosity_temperature_coeff'] = snow_viscosity_temperature_coeff
             self.RESULT.attrs['Snow_viscosity_density_coeff'] = snow_viscosity_density_coeff
         elif dry_densification_method == 'Ligtenberg11':
-            self.RESULT.attrs['Snow_intercept_regression_coeff'] = snow_intercept_regression_coeff
-            self.RESULT.attrs['Snow_gradient_regression_coeff'] = snow_gradient_regression_coeff
-            self.RESULT.attrs['Firn_intercept_regression_coeff'] = firn_intercept_regression_coeff
-            self.RESULT.attrs['Firn_gradient_regression_coeff'] = firn_gradient_regression_coeff           
+            self.RESULT.attrs['MO550_intercept_regression_coeff'] = MO550_intercept_regression_coeff
+            self.RESULT.attrs['MO550_gradient_regression_coeff'] = MO550_gradient_regression_coeff
+            self.RESULT.attrs['MO830_intercept_regression_coeff'] = MO830_intercept_regression_coeff
+            self.RESULT.attrs['MO830_gradient_regression_coeff'] = MO830_gradient_regression_coeff          
 
         # Subsurface Remeshing Options:    
         self.RESULT.attrs['Minimum_snow_layer_height'] = minimum_snow_layer_height
