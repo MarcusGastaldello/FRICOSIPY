@@ -450,9 +450,9 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     $$
     
     </div>
-    <small>where $M_s$ is the overlying snow mass, $\eta$ is the snow viscosity (kg m$^{-1}$ s$^{-1}$), $T$ is the current layer temperature (K), $T_m = 273.16$ K is the melting point temperature, $\rho$ is the layer density (kg m$^{-3}$), $\rho_0$ = 150 kg m$^{-3}$ is the snow settling density threshold, $c_1 = 2.8 \times 10^{-6}$ s$^{-1}$ is the snow settling rate coefficient, $\eta_0 = 3.7 \times 10^7$kg m$^{-1}$ s$^{-1}$, $c_4 = 0.081$ K$^{-1}$ is the snow viscosity temperature coefficient and $c_5 = 0.018$ m$^3$ kg$^{-1}$ is the snow viscosity density coefficient.</small>
+    <small>where $M_s$ is the overlying snow mass, $\eta$ is the snow viscosity (kg m$^{-1}$ s$^{-1}$), $T$ is the current layer temperature (K), $T_m = 273.16$ K is the melting point temperature, $\rho$ is the layer density (kg m$^{-3}$), $\rho_0$ = 150 kg m$^{-3}$ is the snow settling density threshold, $c_1 = 2.8 \times 10^{-6}$ s$^{-1}$ is the snow settling rate coefficient, $\eta_0 = 3.7 \times 10^7$kg m$^{-1}$ s$^{-1}$ is the base snow viscosity, $c_4 = 0.081$ K$^{-1}$ is the snow viscosity temperature coefficient and $c_5 = 0.018$ m$^3$ kg$^{-1}$ is the snow viscosity density coefficient.</small>
 
-    Generally, the *Anderson* method is best suited for modelling seasonal alpine or mid-latitude snowpacks; however, it is less effective when used to model the densification of cold firn in polar regions.
+    Generally, the *Anderson* method is best suited for modelling seasonal alpine or mid-latitude snowpacks; it is less effective when used to model the densification of cold firn in polar regions.
     
 ---
 
