@@ -23,7 +23,7 @@ The *FRICOSIPY* model enables the user to customise the parameterisations used t
 | [**Penetrating radiation**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#penetrating-radiation-parameterisation) | [Bintanja & van den Broeke (1998)](https://doi.org/10.1175/1520-0450(1995)034<0902:TSEBOA>2.0.CO;2) | Disabled | 
 | [**Surface roughness**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#surface-roughness-parameterisation) | [Moelg et al. (2012)](https://doi.org/10.5194/tc-6-1445-2012) | Constant | 
 | [**Saturation vapour pressure**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#saturation-vapour-pressure-parameterisation) | [Sonntag (1994)](https://doi.org/10.1127/metz/3/1994/51) | [Murray (1967)](https://doi.org/10.1175/1520-0450(1967)006<0203:OTCOSV>2.0.CO;2) [Magnus-Tetens] | 
-| [**Incoming longwave radiation**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#longwave-radiation-parameterisation) | [Konzelmann (1994)](https://doi.org/10.1016/0921-8181(94)90013-2) | [None] |
+| [**Incoming longwave radiation**](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/#longwave-radiation-parameterisation) | [Konzelmann (1994)](https://doi.org/10.1016/0921-8181(94)90013-2) | [Input LWin data] |
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
@@ -123,10 +123,10 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `base_snow_viscosity` | 3.7 x10$^{7}$             | Pa s | *(Anderson, 1976)* Base snow viscosity |
 | `snow_viscosity_temperature_coeff` | 0.081        | K$^{-1}$ | *(Anderson, 1976)* Snow viscosity temperature coefficient |
 | `snow_viscosity_density_coeff` | 0.018            | m$^{3}$ kg$^{-1}$ | *(Anderson, 1976)* Snow viscosity density coefficient |
-| `MO550_intercept_regression_coeff` | 1.042        | - | *(Ligtenberg et al., 2011)* MO intercept regression coefficient for densities < 550 kg m-3 |
-| `MO550_gradient_regression_coeff` | 0.0916        | - | *(Ligtenberg et al., 2011)* MO gradient regression coefficient for densities  < 550 kg m-3 |
-| `MO830_intercept_regression_coeff` | 1.734        | - | *(Ligtenberg et al., 2011)* MO intercept regression coefficient for densities > 550 kg m-3 |
-| `MO830_gradient_regression_coeff` | 0.2039        | - | *(Ligtenberg et al., 2011)* MO gradient regression coefficient for densities  > 550 kg m-3 |
+| `MO550_intercept_regression_coeff` | 1.042        | - | *(Ligtenberg et al., 2011)* MO intercept regression coefficient for densities < 550 kg m$^{-3}$ |
+| `MO550_gradient_regression_coeff` | 0.0916        | - | *(Ligtenberg et al., 2011)* MO gradient regression coefficient for densities  < 550 kg m$^{-3}$ |
+| `MO830_intercept_regression_coeff` | 1.734        | - | *(Ligtenberg et al., 2011)* MO intercept regression coefficient for densities > 550 kg m$^{-3}$ |
+| `MO830_gradient_regression_coeff` | 0.2039        | - | *(Ligtenberg et al., 2011)* MO gradient regression coefficient for densities  > 550 kg m$^{-3}$ |
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
