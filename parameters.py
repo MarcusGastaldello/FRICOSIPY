@@ -56,8 +56,6 @@ albedo_ice = 0.30                               # Albedo of ice [-] (default = 0
 albedo_characteristic_snow_depth = 3.0          # Characteristic scale for snow depth [cm]
 cloud_transmissivity_coeff_alpha = 0.233        # (Greuell et al. 1997) Cloud transmissivity coefficient alpha [-] (default = 0.233)
 cloud_transmissivity_coeff_beta = 0.415         # (Greuell et al. 1997) Cloud transmissivity coefficient beta [-] (default = 0.415) 
-cloud_emissivity = 0.96                         # (Konzelmann et al. 1994) Emissivity of clouds [-] (default = 0.96)
-clear_sky_emissivity_coeff = 0.484              # (Konzelmann et al. 1994) Clear sky emissivity coefficient [-] (default = 0.484)
 subsurface_interpolation_depth_1 = 0.06         # First depth for temperature interpolation which is used for calculation of subsurface/ground heat flux [m] (default = 0.06)
 subsurface_interpolation_depth_2 = 0.10         # Second depth for temperature interpolation which is used for calculation of subsurface/ground heat flux [m] (default = 0.10)
 basal_heat_flux = 35                            # Basal / Geothermal heat flux [mW m-2] (default = 35)
@@ -78,6 +76,8 @@ surface_roughness_fresh_snow = 0.24             # (Moelg et al. 2012) Surface ro
 surface_roughness_ice = 1.7                     # (Moelg et al. 2012) Surface roughness length for ice [mm] (default = 1.7)
 surface_roughness_firn = 4.0                    # (Moelg et al. 2012) Surface roughness length for aged snow [mm] (default = 4)
 surface_roughness_timescale = 0.0026            # (Moelg et al. 2012) Roughness length timescale [hours] (default = 0.0026)
+cloud_emissivity = 0.96                         # (Konzelmann et al. 1994) Emissivity of clouds [-] (default = 0.96)
+clear_sky_emissivity_coeff = 0.484              # (Konzelmann et al. 1994) Clear sky emissivity coefficient [-] (default = 0.484)
 constant_fresh_snow_density = 250.              # (Constant - fresh snow_density_method) Constant density of freshly fallen snow [kg m-3]
 minimum_fresh_snow_density = 80.                # (Vionnet et. al. 2012) [Crocus] or (Schmucki et al. 2014) [SNOWPACK] Minimum density of freshly fallen snow [kg m-3] (lower values can cause numerical instability) (default = 80)
 constant_surface_roughness = 0.001              # (Constant - surface_roughness_method) Surface roughness constant [m]
