@@ -86,8 +86,6 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `albedo_characteristic_snow_depth` | 3.0          | cm | Characteristic scale for snow depth |
 | `cloud_transmissivity_coeff_alpha` | 0.233        | – | Cloud transmissivity coefficient alpha |
 | `cloud_transmissivity_coeff_beta` | 0.415         | – | Cloud transmissivity coefficient beta |
-| `cloud_emissivity` | 0.96                         | – | Emissivity of clouds |
-| `clear_sky_emissivity_coeff` | 0.484              | – | Clear sky emissivity coefficient |
 | `subsurface_interpolation_depth_1` | 0.06         | m | First depth for temperature interpolation which is used for calculation of subsurface/ground heat flux |
 | `subsurface_interpolation_depth_2` | 0.10         | m | Second depth for temperature interpolation which is used for calculation of subsurface/ground heat flux |
 | `basal_heat_flux` | 35                            | mW m$^{-2}$ | Basal / Geothermal heat flux |
@@ -113,6 +111,8 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `surface_roughness_ice` | 1.7                     | mm | *(Moelg et al., 2012)* Surface roughness length for ice |
 | `surface_roughness_firn` | 4.0                    | mm | *(Moelg et al., 2012)* Surface roughness length for aged snow |
 | `surface_roughness_timescale` | 0.0026            | hours | *(Moelg et al., 2012)* Roughness length timescale |
+| `cloud_emissivity` | 0.96                         | – | *(Konzelmann et al., 1994)* Emissivity of clouds |
+| `clear_sky_emissivity_coeff` | 0.484              | – | *(Konzelmann et al., 1994)* Clear sky emissivity coefficient |
 | `constant_fresh_snow_density` | 250               | kg m$^{-3}$ | *(Constant - snow_density_method)* Constant density of freshly fallen snow |
 | `minimum_fresh_snow_density` | 80                 | kg m$^{-3}$ | *(Vionnet et. al., 2012 or Schmucki et al., 2014)* Minimum density of freshly fallen snow |
 | `constant_surface_roughness` | 0.001              | m | *(Constant - surface_roughness_method)* Surface roughness constant |
