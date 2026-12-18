@@ -70,7 +70,7 @@ def method_Anderson(GRID,dt):
     M_s = np.cumsum(rho * h) - (0.5 * h * rho)
 
     # Viscosity
-    eta = base_snow_viscosity * np.exp(viscosity_temperature_coeff * (zero_temperature - T) + viscosity_density_coeff * rho) 
+    eta = base_snow_viscosity * np.exp(snow_viscosity_temperature_coeff * (zero_temperature - T) + snow_viscosity_density_coeff * rho) 
 
     # Binary mask for snow/ice determination:
     mask = np.where(rho < snow_ice_threshold,1,0)
@@ -99,11 +99,11 @@ def method_Ligtenberg(GRID,dt,accumulation):
         after Arthern et al. 2010 (modified by Ligtenberg et al. 2011)
 
         Parameters:
-                    dt                                 ::    Integration time in a model time-step [s]
-                    snow_intercept_regression_coeff    ::    Snow intercept regression coefficient for densities < 550 kg m-3 [-]
-                    snow_gradient_regression_coeff     ::    Snow gradient  regression coefficient for densities < 550 kg m-3 [-]
-                    firn_intercept_regression_coeff    ::    Firn intercept regression coefficient for densities > 550 kg m-3 [-]
-                    firn_gradient_regression_coeff     ::    Firn gradient  regression coefficient for densities > 550 kg m-3 [-]  
+                    dt                                  ::    Integration time in a model time-step [s]
+                    MO550_intercept_regression_coeff    ::    MO intercept regression coefficient for densities < 550 kg m-3 [-]
+                    MO550_gradient_regression_coeff     ::    MO gradient  regression coefficient for densities < 550 kg m-3 [-]
+                    MO830_intercept_regression_coeff    ::    MO intercept regression coefficient for densities > 550 kg m-3 [-]
+                    MO830_gradient_regression_coeff     ::    MO gradient  regression coefficient for densities > 550 kg m-3 [-]  
         Input:
                     GRID             ::    Subsurface GRID variables -->
                     rho (z)          ::    Layer density [kg m-3]
@@ -131,9 +131,9 @@ def method_Ligtenberg(GRID,dt,accumulation):
     mask = np.where(rho < snow_ice_threshold,1,0)
 
     # Gravitational Constant:
-    C_snow = 0.07 * np.maximum(snow_intercept_regression_coeff - snow_gradient_regression_coeff * np.log(b) , 0.25)
-    C_firn = 0.03 * np.maximum(firn_intercept_regression_coeff - firn_gradient_regression_coeff * np.log(b) , 0.25)
-    C = np.where(rho < 550, C_snow , C_firn)
+    MO550 = 0.07 * np.maximum(MO550_intercept_regression_coeff - MO550_gradient_regression_coeff * np.log(b) , 0.25)
+    MO830 = 0.03 * np.maximum(MO830_intercept_regression_coeff - MO830_gradient_regression_coeff * np.log(b) , 0.25)
+    MO = np.where(rho < 550, MO550 , MO830)
 
     # Estimate average temperature using an Exponential Moving Average (EMA):  
     alpha = (2 * dt_frac) / (5 + dt_frac) # smoothing factor (five-yearly average)
@@ -141,7 +141,7 @@ def method_Ligtenberg(GRID,dt,accumulation):
     GRID.set_average_temperature(T_avg)
 
     # Layer density change:
-    drho = mask * dt_frac * C * b * g * (ice_density - rho) * np.exp((-Ec / (R * T)) + (Eg / (R * T_avg)))
+    drho = mask * dt_frac * MO * b * g * (ice_density - rho) * np.exp((-Ec / (R * T)) + (Eg / (R * T_avg)))
 
     # Calculate change in volumetric ice fraction:
     dicf = drho / ice_density
