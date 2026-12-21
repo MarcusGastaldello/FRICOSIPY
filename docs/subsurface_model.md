@@ -508,8 +508,8 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
     $$
     \frac{d\rho}{dt} = 
     \begin{cases} 
-    \displaystyle \frac{d\rho}{dt} = , & \rho \lt \rho \\
-    \displaystyle \frac{d\rho}{dt} = , & \rho \gt \rho 
+    \displaystyle \left( \frac{d\rho}{dt} \right) = , & \rho \lt \rho \\
+    \displaystyle \left( \frac{d\rho}{dt} \right) = , & \rho \gt \rho 
     \end{cases}
     $$
     </div>
