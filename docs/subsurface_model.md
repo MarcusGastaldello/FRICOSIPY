@@ -428,7 +428,7 @@ $$
 
 <br style="clear: both;" />
 
-Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow transforms over time into glacial ice due to overburden pressure and thermal metamorphosis. This excludes the effects of subsurface liquid refreezing, which is already accounted for in the [refreezing module](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing).
+Snow & firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which it transforms over time into glacial ice due to overburden pressure and thermal metamorphosis. This excludes the effects of subsurface liquid refreezing, which is already accounted for in the [refreezing module](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing).
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
@@ -497,6 +497,9 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
 
     Generally, the *Ligtenberg* / *Arthern* method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*); it is conversely less effective when used to model seasonal alpine or mid-latitude snowpacks.
 
+    !!! note
+        The *FRICOSIPY* model determines the accumulation rate $(\dot{b})$ based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. 
+
 ---
 
 ??? "**$(iii)$ Hybrid**"
@@ -504,8 +507,6 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
     <br>
     Text
 
-    !!! note
-        The *FRICOSIPY* model determines the accumulation rate $(\dot{b})$ based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. 
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
@@ -513,9 +514,9 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
 
 ![Alt text](icons/Densification.png){width="125px" align=left}
 
-<hr style="height:2px; background-color:#8b8b8b; border:none;" />
-
 <br style="clear: both;" />
+
+<hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
 ## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Snow Metamorphism
 
