@@ -433,7 +433,7 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
 ??? "**$(i)$ Anderson (1976)** (*Seasonal snowpack*)"
 
     <br>
-    The parameterisation of [Anderson (1976)](https://doi.org/10.3189/1998AoG26-1-64-68) is a semi-empirical method that calculates the rate of densification based on the overburden pressure of the snowpack and snow metamorphosis:
+    The parameterisation of [Anderson (1976)](https://repository.library.noaa.gov/view/noaa/6392) is a semi-empirical method that calculates the rate of densification based on the overburden pressure of the snowpack and snow metamorphosis:
     
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
@@ -508,8 +508,8 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
     $$
     \frac{d\rho}{dt} = 
     \begin{cases} 
-    \displaystyle \left(\frac{d\rho}{dt} \right) {}_{A} , & \rho \lt \rho_{\text{ trans min}} \\\\
-    \displaystyle \left(\frac{d\rho}{dt} \right) {}_{A} , & \rho \gt \rho_{\text{ trans max}} 
+    \displaystyle \left(\frac{d\rho}{dt} \right), & \rho \lt \rho_{\text{ trans min}} \\\\
+    \displaystyle \left(\frac{d\rho}{dt} \right), & \rho \gt \rho_{\text{ trans max}} 
     \end{cases}
     $$
     </div>
