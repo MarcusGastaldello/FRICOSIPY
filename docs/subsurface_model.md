@@ -508,7 +508,7 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
     $$
     \frac{d\rho}{dt} = 
     \begin{cases} 
-    \displaystyle \left(\frac{d\rho}{dt} \right)_{\text{ A}} = 1 ,                                                                                                                                              & \rho \lt \rho_{\text{ trans min}} \\\\
+    \displaystyle \left(\frac{d\rho}{dt} \right) = \left[ \frac{M_s g}{\eta} + c_1 \exp \left[ - 0.042 \: (T_m - T) - 0.046 \max \: (0, \rho - \rho_0 \:) \right] \right] \: \rho ,   & \rho \lt \rho_{\text{ trans min}} \\\\
     \displaystyle \left(\frac{d\rho}{dt} \right) = \dot{b} \: \: MO \: g \:(\rho - \rho_{\text{ ice}}) \: \text{exp} \left[-\frac{E_{\text{c}}}{RT} + \frac{E_{\text{g}}}{R\overline{T}} \right], & \rho \gt \rho_{\text{ trans max}} 
     \end{cases}
     $$
