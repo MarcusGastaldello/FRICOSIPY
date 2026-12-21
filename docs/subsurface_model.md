@@ -422,13 +422,13 @@ $$
     
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
-## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span> Snow & Firn Densification
+## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span> Dry Densification
 
 ![Alt text](icons/Densification.png){width="125px" align=left}
 
 <br style="clear: both;" />
 
-Snow & firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which it transforms over time into glacial ice due to overburden pressure and thermal metamorphosis. This excludes the effects of subsurface liquid refreezing, which is already accounted for in the [refreezing module](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing).
+Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow & firn transforms over time into glacial ice due to overburden pressure and thermal metamorphosis. This excludes the effects of subsurface liquid refreezing, which is already accounted for in the [refreezing module](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing).
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
@@ -506,15 +506,6 @@ Snow & firn densification $(\frac{\delta \rho}{\delta t})$ is the process by whi
 
     <br>
     Text
-
-
-<hr style="height:2px; background-color:#8b8b8b; border:none;" />
-
-## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Ice Densification
-
-![Alt text](icons/Densification.png){width="125px" align=left}
-
-<br style="clear: both;" />
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
