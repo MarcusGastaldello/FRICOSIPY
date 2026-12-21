@@ -422,7 +422,7 @@ $$
     
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
-## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Firn Densification
+## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span> Snow & Firn Densification
 
 ![Alt text](icons/Densification.png){width="125px" align=left}
 
@@ -432,7 +432,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
-### Firn Densification Parameterisations
+### Snow & Firn Densification Parameterisations
 
 ??? "**$(i)$ Anderson (1976)**"
 
@@ -497,6 +497,8 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
 
     Generally, the *Ligtenberg* / *Arthern* method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*); it is conversely less effective when used to model seasonal alpine or mid-latitude snowpacks.
 
+---
+
 ??? "**$(iii)$ Hybrid**"
 
     <br>
@@ -512,6 +514,8 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
 ![Alt text](icons/Densification.png){width="125px" align=left}
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
+
+<br style="clear: both;" />
 
 ## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Snow Metamorphism
 
