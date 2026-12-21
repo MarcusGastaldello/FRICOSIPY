@@ -456,7 +456,7 @@ Snow & firn densification $(\frac{\delta \rho}{\delta t})$ is the process by whi
     
 ---
 
-??? "**$(ii)$ Ligtenberg et al. (2011)** (*Polar firn*)"
+??? "**$(ii)$ Ligtenberg et al. (2011)** (*Polar ice sheet / cold firn*)"
 
     <br>
     The parameterisation of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) is derived from the semi-empirical method of [Arthern et al. (2010)](https://doi.org/10.1029/2009JF001306), which models densification based on the processes of sintering and lattice-diffusion creep of consolidated ice.
@@ -502,7 +502,7 @@ Snow & firn densification $(\frac{\delta \rho}{\delta t})$ is the process by whi
 
 ---
 
-??? "**$(iii)$ Hybrid**"
+??? "**$(iii)$ Hybrid** (*Alpine glacier*)"
 
     <br>
     Text
