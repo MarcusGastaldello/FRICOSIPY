@@ -520,7 +520,7 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    \frac{d\rho}{dt} = (1 - w) \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Anderson (1976)} + w \: \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Ligtenberg et al. (2011)} 
+    \frac{d\rho}{dt} = (1 - w) \left(\frac{d\rho}{dt} \right) \scriptstyle{\text{ Anderson (1976)}} + w \: \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Ligtenberg et al. (2011)} 
     $$
 
     $$
