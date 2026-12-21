@@ -508,9 +508,8 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
     $$
     \frac{d\rho}{dt} = 
     \begin{cases} 
-    MO_{\text{550}} = 1.435 - 0.151 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
-    MO_{\text{830}} = 2.366 - 0.293 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} \\\\
-    MO_{\text{830}} = 2.366 - 0.293 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3}
+    \frac{d\rho}{dt} = , & \rho \lt \rho \\\\
+    \frac{d\rho}{dt} = , & \rho \gt \rho 
     \end{cases}
     $$
     </div>
