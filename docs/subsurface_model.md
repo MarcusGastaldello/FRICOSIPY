@@ -508,12 +508,12 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
     $$
     \frac{d\rho}{dt} = 
     \begin{cases} 
-    \displaystyle \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Anderson}, & \rho \lt \rho_{\text{ transition min}} \\\\
-    \displaystyle \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Ligtenberg}, & \rho \gt \rho_{\text{ transition max}} 
+    \displaystyle \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Anderson (1976)}, & \rho \lt \rho_{\text{ transition min}} \\\\
+    \displaystyle \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Ligtenberg et al. (2011)}, & \rho \gt \rho_{\text{ transition max}} 
     \end{cases}
     $$
     </div>
-    <small> where $\rho_{\text{ transition min}} = 530 kg m^{-3}$ and $\rho_{\text{ transition max}} = 570 kg m^{-3}$ are the minimum and maximum threshold densities used to differentiate between the two densificaiton schemes (default values).</small>
+    <small> where $\rho_{\text{ transition min}}$ = 530 kg m$^{-3}$ and $\rho_{\text{ transition max}}$ = 570 kg m$^{-3}$ are the minimum and maximum threshold densities used to differentiate between the two densificaiton schemes (default values).</small>
 
     In order to prevent a sharp density interface occuring between these two densification schemes, a weighted linear transition zone is used.
 
