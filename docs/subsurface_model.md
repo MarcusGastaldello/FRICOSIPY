@@ -516,6 +516,12 @@ Snow & firn densification $(\frac{\delta \rho}{\delta t})$ is the process by whi
 
 <br style="clear: both;" />
 
+<hr style="height:1px; background-color:#8b8b8b; border:none;" />
+
+### Ice Densification Parameterisations
+
+??? "**$(i)$ Wilkinson et al. (1988)**"
+
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
 ## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Snow Metamorphism
