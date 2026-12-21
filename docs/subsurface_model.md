@@ -333,7 +333,7 @@ $$
 
 ### Thermal Conductivitiy Parameterisations
 
-??? "**$(i)$ Calonne et al. (2019)**"
+??? "**$(i)$ Calonne et al. (2019)** (*Recommended*)"
 
     <br> 
     Using the parameterisation of [Calonne et al. (2019)](https://doi.org/10.1029/2019GL085228), thermal conductivity $(k)$ is empirically-derived based on 3-dimensional image-based computations.
@@ -393,7 +393,7 @@ $$
 
 ### Specific Heat Capacity Parameterisations
 
-??? "**$(ii)$ Yen (1981)**"
+??? "**$(i)$ Yen (1981)**"
 
     <br> 
     Using the parameterisation of [Yen (1981)](https://apps.dtic.mil/sti/citations/ADA103734), specific heat capacity $(c_p)$ is empirically-derived based on observational data.
@@ -407,7 +407,7 @@ $$
 
 ---
 
-??? "**$(i)$ Bulk-volumetric**"
+??? "**$(ii)$ Bulk-volumetric**"
 
     <br> 
     The bulk-volumetric method is the default approach of the original *COSIPY* model. Specific heat capacity $(c_p)$ is calculated as a volumetrically-weighted sum of reference values for ice, water and air.
