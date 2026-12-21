@@ -505,7 +505,19 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
 ??? "**$(iii)$ Hybrid** (*Alpine glacier*)"
 
     <br>
-    Text
+    The
+    
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+    
+    $$
+    \frac{d\rho}{dt} = 
+    \begin{cases} 
+    MO_{\text{550}} = 1.435 - 0.151 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
+    MO_{\text{830}} = 2.366 - 0.293 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} \\\\
+    MO_{\text{830}} = 2.366 - 0.293 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3}
+    \end{cases}
+    $$
+    </div>
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
