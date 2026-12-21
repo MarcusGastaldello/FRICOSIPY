@@ -501,15 +501,15 @@ Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow 
 ??? "**$(iii)$ Hybrid** (*Alpine glacier*)"
 
     <br>
-    The hybrid scheme aims to combine both of the afforementioned densification methods into a cohesive approach suitable for an Alpine glacier. At low
+    The hybrid scheme aims to combine both of the afforementioned densification methods into a cohesive approach suitable for an Alpine glacier. Lower density 'snow' layers are densified according to the approach of [Anderson (1976)](https://repository.library.noaa.gov/view/noaa/6392) whilst higher density 'firn' layers are transformed using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method.
     
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
     \frac{d\rho}{dt} = 
     \begin{cases} 
-    \displaystyle \left(\frac{d\rho}{dt} \right), & \rho \lt \rho_{\text{ transition min}} \\\\
-    \displaystyle \left(\frac{d\rho}{dt} \right), & \rho \gt \rho_{\text{ transition max}} 
+    \displaystyle \left(\frac{d\rho}{dt} \right) \text{Anderson}, & \rho \lt \rho_{\text{ transition min}} \\\\
+    \displaystyle \left(\frac{d\rho}{dt} \right) \text{Ligtenberg}, & \rho \gt \rho_{\text{ transition max}} 
     \end{cases}
     $$
     </div>
