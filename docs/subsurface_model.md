@@ -434,7 +434,7 @@ Snow & firn densification $(\frac{\delta \rho}{\delta t})$ is the process by whi
 
 ### Snow & Firn Densification Parameterisations
 
-??? "**$(i)$ Anderson (1976)**"
+??? "**$(i)$ Anderson (1976)** (*Seasonal snowpack*)"
 
     <br>
     The parameterisation of [Anderson (1976)](https://doi.org/10.3189/1998AoG26-1-64-68) is a semi-empirical method that calculates the rate of densification based on the overburden pressure of the snowpack and snow metamorphosis:
@@ -456,7 +456,7 @@ Snow & firn densification $(\frac{\delta \rho}{\delta t})$ is the process by whi
     
 ---
 
-??? "**$(ii)$ Ligtenberg et al. (2011)**"
+??? "**$(ii)$ Ligtenberg et al. (2011)** (*Polar firn*)"
 
     <br>
     The parameterisation of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) is derived from the semi-empirical method of [Arthern et al. (2010)](https://doi.org/10.1029/2009JF001306), which models densification based on the processes of sintering and lattice-diffusion creep of consolidated ice.
