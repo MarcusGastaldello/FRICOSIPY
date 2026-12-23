@@ -287,7 +287,7 @@ class IOClass:
             self.RESULT.attrs['Characteristic_preferential_percolation_depth'] = preferential_percolation_depth
         if irreducible_water_content_method == 'constant':
             self.RESULT.attrs['Constant_irreducible_water_content'] = constant_irreducible_water_content
-        if snow_firn_densification_method == 'Anderson76:
+        if snow_firn_densification_method == 'Anderson76':
             self.RESULT.attrs['Snow_settling_rate_coeff'] = snow_settling_rate_coeff
             self.RESULT.attrs['Snow_settling_density_threshold'] = snow_settling_density_threshold
             self.RESULT.attrs['Base_snow_viscosity'] = base_snow_viscosity
