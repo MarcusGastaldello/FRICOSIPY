@@ -30,10 +30,6 @@ $$
 </div>
 <small>where $P_{\text{ ref}}$ and $Z_{\text{ ref}}$ are the reference precipitation data and altitude of the input meteorological dataset, $Z (x,y)$ is the elevation of the spatial node, $\Gamma_{\text{ lapse}}$ is the linear precipitation lapse rate and $M$ is the precipitation multiplier. </small>
 
-!!! note
-
-    It is important to ensure that the reference altitude $(Z_{\text{ ref}})$ of the meteorological station is correctly set for the `station_altitude` parameter in the `parameters.py` file.
-
 The *FRICOSIPY* model then uses a linear logistic transfer function based on the nodal air temperature to differentiate between solid and liquid precipitation. The proportion of snowfall scales between 100 % at 0 °C and 0 % at 2 °C [(Hantel et al., 2000)](https://doi.org/10.1002/(SICI)1097-0088(200005)20:6<615::AID-JOC489>3.0.CO;2-0). Snow is accumulated into the uppermost subsurface layer; rain is directly routed as liquid into the [percolation scheme](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing).
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
@@ -74,21 +70,45 @@ The *FRICOSIPY* model then uses a linear logistic transfer function based on the
 
 By default, the density of fresh snow layers $(\rho_{\text{ fresh snow}})$ is defined by the `fresh_snow_density` parameter. However, the user can also select a more advanced parameterisation to determine a value based on the concurrent meteorological conditions:
 
-??? "**$(i)$ Vionnet et al. (2012)**"
+??? "**$(i)$ Vionnet et al. (2012) [Crocus]**"
 
     <br>
-    Using the parameterisation of [Vionnet et al (2012)](https://doi.org/10.5194/gmd-5-773-2012), the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$ and wind speed $(V)$:
+    Using the parameterisation of [Vionnet et al. (2012)](https://doi.org/10.5194/gmd-5-773-2012) as used in the *Crocus* model, the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$ and wind speed $(V)$:
     
     <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
     $$
     \rho_{\text{ fresh snow}} = \text{max} \left[ \: 109.0 + 6.0 \: T_a + 26.0 \: V^2 , \rho_{\text{ min}} \: \right]
     $$
     </div>
-    <small>where $\rho_{\text{ min}} = 50$ kg m$^{-3}$ is the minimum fresh snow density. </small>
+    <small>where $\rho_{\text{ min}} = 80$ kg m$^{-3}$ is the minimum fresh snow density (default value). </small>
 
+---
+
+??? "**$(ii)$ Schmucki et al. (2014) [SNOWPACK]**"
+
+    <br>
+    Using the parameterisation of [Schmucki et al. (2014)](https://doi.org/10.1016/j.coldregions.2013.12.004) as used in the *SNOWPACK* model, the density of fresh snow $(\rho_{\text{ fresh snow}})$ is emperically-derived based on air temperature $(T_a)$, relative humidity $(RH)$ and wind speed $(V)$:
+
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+
+    $$
+    \rho_{\text{ fresh snow}} = 
+    \begin{cases} 
+    \text{max} \left[ \: 3.28 + 0.03 \: T_a - 0.36 - 0.75 \: \text{arcsin}(\sqrt{RH}) + 0.3 \; \log_{10}(V), \rho_{\text{ min}} \: \right], & T_a \geq -14^\circ \text{C} \\ 
+    \text{max} \left[ \: 3.28 + 0.03 \: T_a - 0.75 \: \text{arcsin}(\sqrt{RH}) + 0.3 \; \log_{10}(V) , \rho_{\text{ min}} \: \right], & T_a < -14^\circ \text{C} 
+    \end{cases}
+    $$
+
+    </div>
+    <small>where $\rho_{\text{ min}} = 80$ kg m$^{-3}$ is the minimum fresh snow density (default value). </small>
+
+---
+
+!!! note
+
+    The advanced [Vionnet et al. (2012)](https://doi.org/10.5194/gmd-5-773-2012) and [Schmucki et al. (2014)](https://doi.org/10.1016/j.coldregions.2013.12.004) fresh snow density parameterisations can produce extremely low density fresh snow layers during cold conditions with low wind speeds. While physically accurate, these can cause stability issues in the *FRICOSIPY* model, therefore the user is reccommended to adjust the `minimum_fresh_snow_density` parameter if these problems are encountered.
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
-
 
 ## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Percolation & Refreezing
 
@@ -279,7 +299,7 @@ $$
 <small>where $K$ is the thermal diffusivity (m$^2$ s$^{-1}$), $k$ is the thermal conductivity (W m$^{-1}$ K$^{-1}$), $\rho$ is the density (kg m$^{-3}$) and $c_p$ is the specific heat capacity under constant pressure (J kg$^{-1}$ K$^{-1}$).  </small>
   
 In the *FRICOSIPY* model, the heat equation is numerically solved using an explicit, second-order central difference scheme, constrained between two boundary conditions; 
-the derived surface temperature $(T_{s})$ from the resolution of the [surface energy balance](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/) (*Dirichlet*) and a basal / geomethermal heat flux (*Neumann*).
+the derived surface temperature $(T_{s})$ from the resolution of the [surface energy balance](https://fricosipy.readthedocs.io/en/latest/surface_energy_balance/) (*Dirichlet*) and a basal / geomethermal heat flux (*Neumann*) set by the `basal_heat_flux` parameter.
 
 <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
 
@@ -309,37 +329,7 @@ $$
 
 ### Thermal Conductivitiy Parameterisations
 
-??? "**$(i)$ Bulk-volumetric**"
-
-    <br> 
-    The bulk-volumetric method is the default approach of the original *COSIPY* model. Thermal conductivity $(k)$ is calculated as a volumetrically-weighted sum of reference values for ice, water and air.
-    
-    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
-    $$
-    k (\phi) = k_{\:i} \: \phi_{\:i} + k_{\:w} \: \phi_{\:w} + k_{\:a} \: \phi_{\:a}
-    $$
-    </div>
-    <small>where $k_{\:i}$ = 2.22, $k_{\:w}$ = 0.55 & $k_{\:a}$ = 0.024 W m$^{-1}$ are the reference thermal conductivities and $\phi_{\:i}$,$\phi_{\:w}$ & $\phi_{\:a}$ are the volumetric fractions of ice, water and air respectively. </small>
-    
----
-
-??? "**$(ii)$ Sturm (1997)**"
-
-    <br> 
-    Using the parameterisation of [Sturm (1997)](https://doi.org/10.3189/S0022143000002781), thermal conductivity $(k)$ is empirically-derived based on observational data.
-    
-    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
-   
-    $$
-    k (\rho) = 0.138 - 1.01 \: \rho + 3.233 \: \rho^2
-    $$
-
-    </div>
-    <small>where $\rho$ (kg m$^{-3}$) is the density of subsurface layers. </small>
-    
----
-
-??? "**$(iii)$ Calonne et al. (2019)**"
+??? "**$(i)$ Calonne et al. (2019)** (*Recommended*)"
 
     <br> 
     Using the parameterisation of [Calonne et al. (2019)](https://doi.org/10.1029/2019GL085228), thermal conductivity $(k)$ is empirically-derived based on 3-dimensional image-based computations.
@@ -364,12 +354,56 @@ $$
     
     </div>
     <small>where $k_{\:i}(T)$ and $k_{\:a}(T)$ are the ice and air thermal conductivity at the temperature T, $k_{\:i}^{\text{ ref}}$ = 2.107 and $k_{\:a}^{\text{ ref}}$ = 0.024 <br> W m$^{-1}$ K$^{-1}$ are the ice and air thermal conductivities at the reference temperature of -3 $^\circ$C, $a$ = 0.02 m$^{3}$ kg$^{-1}$ and $\rho_{\:\text{transition}}$ = 450 kg m $^{-3}$. </small>
+
+---
+
+??? "**$(ii)$ Sturm (1997)**"
+
+    <br> 
+    Using the parameterisation of [Sturm (1997)](https://doi.org/10.3189/S0022143000002781), thermal conductivity $(k)$ is empirically-derived based on observational data.
     
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+   
+    $$
+    k (\rho) = 0.138 - 1.01 \: \rho + 3.233 \: \rho^2
+    $$
+
+    </div>
+    <small>where $\rho$ (kg m$^{-3}$) is the density of subsurface layers. </small>
+    
+---
+
+??? "**$(iii)$ Bulk-volumetric**"
+
+    <br> 
+    The bulk-volumetric method is the default approach of the original *COSIPY* model. Thermal conductivity $(k)$ is calculated as a volumetrically-weighted sum of reference values for ice, water and air.
+    
+    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
+    $$
+    k (\phi) = k_{\:i} \: \phi_{\:i} + k_{\:w} \: \phi_{\:w} + k_{\:a} \: \phi_{\:a}
+    $$
+    </div>
+    <small>where $k_{\:i}$ = 2.22, $k_{\:w}$ = 0.55 & $k_{\:a}$ = 0.024 W m$^{-1}$ are the reference thermal conductivities and $\phi_{\:i}$,$\phi_{\:w}$ & $\phi_{\:a}$ are the volumetric fractions of ice, water and air respectively. </small>
+         
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
 ### Specific Heat Capacity Parameterisations
 
-??? "**$(i)$ Bulk-volumetric**"
+??? "**$(i)$ Yen (1981)**"
+
+    <br> 
+    Using the parameterisation of [Yen (1981)](https://apps.dtic.mil/sti/citations/ADA103734), specific heat capacity $(c_p)$ is empirically-derived based on observational data.
+    
+    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
+    $$
+    c_p (T) = 152.2 + 7.122 \: T
+    $$
+    </div>
+    <small>where $T$ is the subsurface layer temperature (K). </small>
+
+---
+
+??? "**$(ii)$ Bulk-volumetric**"
 
     <br> 
     The bulk-volumetric method is the default approach of the original *COSIPY* model. Specific heat capacity $(c_p)$ is calculated as a volumetrically-weighted sum of reference values for ice, water and air.
@@ -381,78 +415,125 @@ $$
     
     </div>
     <small>where $c_{\:p,i}$ = 2050, $c_{\:p,w}$ = 4217 & $c_{\:p,a}$ = 1004.67 J kg$^{-1}$ K$^{-1}$ are the reference specific heat capacities (for constant pressure) and $\phi_{\:i}$,$\phi_{\:w}$ & $\phi_{\:a}$ are the volumetric fractions of ice, water and air respectively. </small>
-
----
-
-??? "**$(ii)$ Yen (1981)**"
-
-    <br> 
-    Using the parameterisation of [Yen (1981)](https://apps.dtic.mil/sti/citations/ADA103734), specific heat capacity $(c_p)$ is empirically-derived based on observational data.
-    
-    <div style="border:1px solid #ccc; padding:10px; background:#f9f9f9; max-width:100%; overflow-x:auto;">
-    $$
-    c_p (T) = 152.2 + 7.122 \: T
-    $$
-    </div>
-    <small>where $T$ is the subsurface layer temperature (K). </small>
     
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
-## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span>  Firn Densification
+## <span style="display: inline-block; width: 1em; height: 1em;background-color: #BFBFBF; border: 2px solid #404040; border-radius: 4px; "></span> Dry Densification
 
 ![Alt text](icons/Densification.png){width="125px" align=left}
 
 <br style="clear: both;" />
 
-Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow transforms over time into glacial ice due to overburden pressure and thermal metamorphosis. This excludes the effects of subsurface liquid refreezing, which is already accounted for in the [refreezing module](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing).
+Dry densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow & firn transforms over time into glacial ice due to overburden pressure and thermal metamorphosis. This excludes the effects of subsurface liquid refreezing, which is already accounted for in the [refreezing module](https://fricosipy.readthedocs.io/en/latest/subsurface_model/#percolation-refreezing).
 
 <hr style="height:1px; background-color:#8b8b8b; border:none;" />
 
-### Firn Densification Parameterisations
+### Snow & Firn Densification Parameterisations
 
-??? "**$(i)$ Anderson (1976)**"
+??? "**$(i)$ Anderson (1976)** (*Seasonal snowpack*)"
 
     <br>
-    The parameterisation of [Anderson (1976)](https://doi.org/10.3189/1998AoG26-1-64-68) is a semi-empirical method that calculates the rate of densification based on the overburden pressure of the snowpack and snow metamorphosis:
+    The parameterisation of [Anderson (1976)](https://repository.library.noaa.gov/view/noaa/6392) is a semi-empirical method that calculates the rate of densification based on the overburden pressure of the snowpack and snow metamorphosis:
     
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    \frac{d\rho}{dt} = \left[ \frac{M_s g}{\eta} + c_1 \exp \left[ -c_2 \: (T_m - T_s) - c_3 \max \: (0, \rho - \rho_0 \:) \right] \right] \: \rho
+    \frac{d\rho}{dt} = \left[ \frac{M_s g}{\eta} + c_1 \exp \left[ - 0.042 \: (T_m - T) - 0.046 \max \: (0, \rho - \rho_0 \:) \right] \right] \: \rho
     $$
 
     $$
-    \eta \: (z,t) = \eta_0 \:\: \text{exp} \left[ c_4 \: () + c_5 \: \rho \: \right]
+    \eta \: (z,t) = \eta_0 \:\: \text{exp} \left[ c_4 \: (T_m - T) + c_5 \: \rho \: \right]
     $$
     
     </div>
-    <small>where $M_s$ is the overlying snow mass, $\eta$ is the snow viscosity (kg m$^{-1}$ s$^{-1}$), $T$ is the current layer temperature (K), $T_m = 273.16$ K is the melting point temperature, $\rho$ is the layer density (kg m$^{-3}$), $c_1 = 2.8 \times 10^{-6}$ s$^{-1}$, $c_2 = 0.042$ K$^{-1}$,     $c_3 = .046$ m$^3$ kg$^{-1}$, $c_4 = 0.081$ K$^{-1}$, $c_5 = 0.018$ m$^3$ kg$^{-1}$ and $\eta_0 = 3.7 \times 10^7$kg m$^{-1}$ s$^{-1}$.</small>
+    <small>where $M_s$ is the overlying snow mass, $\eta$ is the snow viscosity (kg m$^{-1}$ s$^{-1}$), $T$ is the current layer temperature (K), $T_m = 273.16$ K is the melting point temperature, $\rho$ is the layer density (kg m$^{-3}$), $\rho_0$ = 150 kg m$^{-3}$ is the snow settling density threshold, $c_1 = 2.8 \times 10^{-6}$ s$^{-1}$ is the snow settling rate coefficient, $\eta_0 = 3.7 \times 10^7$kg m$^{-1}$ s$^{-1}$ is the base snow viscosity, $c_4 = 0.081$ K$^{-1}$ is the snow viscosity temperature coefficient and $c_5 = 0.018$ m$^3$ kg$^{-1}$ is the snow viscosity density coefficient.</small>
+
+    Generally, the *Anderson* method is best suited for modelling seasonal alpine or mid-latitude snowpacks; it is less effective when used to model the densification of cold firn in polar regions.
     
 ---
 
-??? "**$(ii)$ Ligtenberg et al. (2011)**"
+??? "**$(ii)$ Ligtenberg et al. (2011)** (*Polar ice sheet / cold firn*)"
 
     <br>
-    The parameterisation of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) is an enhancement of the semi-empirical method of [Arthern et al. (2010)](https://doi.org/10.1029/2009JF001306), based on the processes of sintering and lattice-diffusion creep of consolidated ice, that adds a dependence on the local accumulation rate $(C)$. It was designed to model firn densification on the Antarctic Ice Sheet (AIS), and is therefore best suited to cold accumulation areas.
+    The parameterisation of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) is derived from the semi-empirical method of [Arthern et al. (2010)](https://doi.org/10.1029/2009JF001306), which models densification based on the processes of sintering and lattice-diffusion creep of consolidated ice.
     
     <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    \frac{d\rho}{dt} = C \: \: c_{\text{ lig}} \: g \:(\rho - \rho_{\text{ ice}}) \: \text{exp} \left[-\frac{E_{\text{c}}}{RT} + \frac{E_{\text{g}}}{R\overline{T}} \right]
+    \frac{d\rho}{dt} = \dot{b} \: \: MO \: g \:(\rho - \rho_{\text{ ice}}) \: \text{exp} \left[-\frac{E_{\text{c}}}{RT} + \frac{E_{\text{g}}}{R\overline{T}} \right]
     $$
+    </div>
+    <small> where $\dot{b}$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
+
+    The enhancement of [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) furthers this by adding a dimensionless tuning ratio <br> $(MO$ - modelled to observed densification rates$)$ based on 48 firn cores from the Antarctic Ice Sheet (AIS) that scales the dry-firn compaction rate as a logarithmic function of the mean annual accumulation rate $(\dot{b})$. The tuning ratio $(MO)$ is calculated via linear least squares regression with a pair of unique intercept and gradient coefficients for both low and high density firn.
+
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
     
     $$
-    c_{\text{lig}}(C, \rho) = 
+    MO_{\text{AIS}} \: (\dot{b}, \rho) = 
     \begin{cases} 
-    0.0991 - 0.0103 \: \ln(C), & \rho \lt 550 \text{ kg m}^{-3} \\\\
-    0.0701 - 0.0086 \: \ln(C), & \rho \geq 550 \text{ kg m}^{-3} 
+    MO_{\text{550}} = 1.435 - 0.151 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
+    MO_{\text{830}} = 2.366 - 0.293 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
     \end{cases}
     $$
     </div>
-    <small> where $C$ is the accumulation rate (mm yr$^{-1}$), $\rho$ is the layer density (kg m$^{-3}$), $T$ is the current layer temperature (K), $\overline{T}$ is the average layer temperature of the preceding year (K), $R$ = 8.314 J      mol$^{-1}$ K$^{-1}$ is the universal gas constant and $E_{\text{c}}$ = 60 kJ mol$^{-1}$ and $E_{\text{g}}$ = 42.4 kJ mol$^{-1}$ are the activation energies associated with creep by lattice diffusion and grain growth respectively. </small>
+
+    [Kuipers Munneke et al. (2015)](https://doi.org/10.5194/tc-5-809-2011) found these regression values needed to be recalibrated for the Greenland Ice Sheet (GrIS), therefore the *FRICOSIPY* model enables the user to calibrate them as modifiable parameters.
+
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+    
+    $$
+    MO_{\text{GrIS}} \: (\dot{b}, \rho) = 
+    \begin{cases} 
+    MO_{\text{550}} = 1.042 - 0.0916 \: \ln(\dot{b}), & \rho \lt 550 \text{ kg m}^{-3} \\\\
+    MO_{\text{830}} = 1.734 - 0.2039 \: \ln(\dot{b}), & \rho \geq 550 \text{ kg m}^{-3} 
+    \end{cases}
+    $$
+    </div>
+
+    Generally, the *Ligtenberg* / *Arthern* method is best suited for modelling the densification of cold firn in polar regions (i.e. *Greenland* or *Antarctica*); it is conversely less effective when used to model seasonal alpine or mid-latitude snowpacks.
 
     !!! note
-        The *FRICOSIPY* model determines the accumulation rate ($C$) based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. Negative accumulation values (ablation) will simply yield a value of zero for $ln(C)$.
+        The *FRICOSIPY* model determines the accumulation rate $(\dot{b})$ based on the mean annual mass balance for each spatial node. It is therefore reccomended to precede a simulation using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method with a spin-up to enable the simulation to converge on a representative accumulation value. 
+
+---
+
+??? "**$(iii)$ Hybrid** (*Alpine glacier*)"
+
+    <br>
+    The hybrid scheme aims to combine both of the afforementioned densification methods into a cohesive approach suitable for an Alpine glacier. Lower density 'snow' layers are densified according to the approach of [Anderson (1976)](https://repository.library.noaa.gov/view/noaa/6392) whilst higher density 'firn' layers are transformed using the [Ligtenberg et al. (2011)](https://doi.org/10.5194/tc-5-809-2011) method.
+    
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+    
+    $$
+    \frac{d\rho}{dt} = 
+    \begin{cases} 
+    \displaystyle \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Anderson (1976)}, & \rho \lt \rho_{\text{ transition min}} \qquad (\text{snow}) \\\\
+    \displaystyle \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Ligtenberg et al. (2011)}, & \rho \gt \rho_{\text{ transition max}} \qquad (\text{firn}) 
+    \end{cases}
+    $$
+    </div>
+    <small> where $\rho_{\text{ transition min}}$ = 530 kg m$^{-3}$ and $\rho_{\text{ transition max}}$ = 570 kg m$^{-3}$ are the minimum and maximum threshold densities used to differentiate between the two densificaiton schemes (default values).</small>
+
+    In order to prevent a sharp density interface occuring between these two densification schemes, a weighted linear transition zone is used.
+
+    <div markdown="1" style="border:1px solid #ccc; padding:10px; background:#f9f9f9; overflow-x:auto;">
+    
+    $$
+    \frac{d\rho}{dt} = (1 - w) \left(\frac{d\rho}{dt} \right) {\scriptstyle \text{ Anderson (1976)}} + w \: \left(\frac{d\rho}{dt} \right) \scriptstyle\text{ Ligtenberg et al. (2011)} 
+    $$
+
+    $$
+    w =  \frac{\rho - \rho_{\text{ transition min}}}{\rho_{\text{ transition max}} - \rho_{\text{ transition min}}} 
+    $$
+    
+    </div>    
+
+<hr style="height:1px; background-color:#8b8b8b; border:none;" />
+
+### Ice Densification Parameterisations
+
+??? "**$(i)$ Wilkinson et al. (1988)**"
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
@@ -466,7 +547,7 @@ Firn densification $(\frac{\delta \rho}{\delta t})$ is the process by which snow
 
 ### Snow Metamorphism Parameterisations
 
-Snow metamorphosis $(\frac{\delta d}{\delta t})$ is the process by which snow crystals evolve over time, expressed in the *FRICOSIPY* model by the growth in snow grain size.
+Snow metamorphosis $(\frac{\delta d}{\delta t})$ is the process by which snow crystals evolve over time, expressed in the *FRICOSIPY* model by the growth in diametric snow grain size.
 
 ??? "**$(i)$ Katsushima et al. (2009)**"
 
