@@ -29,7 +29,8 @@ standard_percolation_method = 'bucket'            # Options: ['bucket','Darcy']
 preferential_percolation_method = 'disabled'      # Options: ['Marchenko17','disabled']
 hydraulic_conductivity_method = 'Calonne12'       # Options: ['Shimizu70','Calonne12'] (Darcy only)
 irreducible_water_content_method = 'Coleou98'     # Options: ['Coleou98','constant']
-dry_densification_method = 'Anderson76'           # Options: ['Anderson76','Ligtenberg11','disabled']
+snow_firn_densification_method = 'Anderson76'     # Options: ['Anderson76','Ligtenberg11','hybrid','disabled']
+ice_densification_method = 'Wilkinson88'          # Options: ['Wilkinson88','disabled']
 snow_metamorphism_method = 'Katsushima09'         # Options: ['Katsushima09','disabled']
 
 # ================ #
