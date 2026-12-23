@@ -128,6 +128,8 @@ The following tables list all the parameters in the *FRICOSIPY* model alongside 
 | `MO550_gradient_regression_coeff` | 0.0916        | - | *(Ligtenberg et al., 2011)* MO gradient regression coefficient for densities  < 550 kg m$^{-3}$ |
 | `MO830_intercept_regression_coeff` | 1.734        | - | *(Ligtenberg et al., 2011)* MO intercept regression coefficient for densities > 550 kg m$^{-3}$ |
 | `MO830_gradient_regression_coeff` | 0.2039        | - | *(Ligtenberg et al., 2011)* MO gradient regression coefficient for densities  > 550 kg m$^{-3}$ |
+| `densification_transition_min` | 530 |            | kg m$^{-3}$ | (Hybrid) Densification minimum threshold for method transition |
+| `densification_transition_max` | 570 |            | kg m$^{-3}$ | (Hybrid) Densification maximum threshold for method transition |
 
 <hr style="height:2px; background-color:#8b8b8b; border:none;" />
 
