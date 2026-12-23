@@ -297,8 +297,16 @@ class IOClass:
             self.RESULT.attrs['MO550_intercept_regression_coeff'] = MO550_intercept_regression_coeff
             self.RESULT.attrs['MO550_gradient_regression_coeff'] = MO550_gradient_regression_coeff
             self.RESULT.attrs['MO830_intercept_regression_coeff'] = MO830_intercept_regression_coeff
-            self.RESULT.attrs['MO830_gradient_regression_coeff'] = MO830_gradient_regression_coeff          
-
+            self.RESULT.attrs['MO830_gradient_regression_coeff'] = MO830_gradient_regression_coeff
+        elif snow_firn_densification_method == 'hybrid':
+            self.RESULT.attrs['Snow_settling_rate_coeff'] = snow_settling_rate_coeff
+            self.RESULT.attrs['Snow_settling_density_threshold'] = snow_settling_density_threshold
+            self.RESULT.attrs['Base_snow_viscosity'] = base_snow_viscosity
+            self.RESULT.attrs['Snow_viscosity_temperature_coeff'] = snow_viscosity_temperature_coeff
+            self.RESULT.attrs['Snow_viscosity_density_coeff'] = snow_viscosity_density_coeff        
+            self.RESULT.attrs['MO830_intercept_regression_coeff'] = MO830_intercept_regression_coeff
+            self.RESULT.attrs['MO830_gradient_regression_coeff'] = MO830_gradient_regression_coeff
+        
         # Subsurface Remeshing Options:    
         self.RESULT.attrs['Minimum_snow_layer_height'] = minimum_snow_layer_height
         self.RESULT.attrs['Maximum_snow_layer_height'] = maximum_snow_layer_height
