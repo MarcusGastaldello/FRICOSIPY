@@ -623,7 +623,7 @@ def fricosipy_core(STATIC, METEO, ILLUMINATION, indY, indX, nt):
 
             # Aggregated Surface Mass Fluxes (8):
             RAIN_AGG[idx_agg] = RAIN
-            SNOWFALL_AGG[idx_agg] = SNOWFALL * (density_fresh_snow/water_density)
+            SNOWFALL_AGG[idx_agg] = SNOWFALL * (fresh_snow_density/water_density)
             EVAPORATION_AGG[idx_agg] = evaporation
             SUBLIMATION_AGG[idx_agg] = sublimation
             CONDENSATION_AGG[idx_agg] = condensation
