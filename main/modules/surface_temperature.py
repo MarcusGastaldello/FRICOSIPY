@@ -226,7 +226,7 @@ def energy_balance_fluxes(GRID, T0, z0, T2, RH2, PRES, U2, RAIN, SLOPE, Tz, LWin
     # Calculate incoming longwave radiation from fractional cloud cover using the method of Konzelmann et al. 1994:
     if (LWinput is None) and (N is not None):
         VP = (RH2 * VPsat2) / 100.0
-        emissivity_clear_sky = 0.23 + LW_emission_constant * np.power(100 * VP / T2, 1.0 / 8.0)
+        emissivity_clear_sky = 0.23 + clear_sky_emissivity_coeff * np.power(100 * VP / T2, 1.0 / 8.0)
         emissivity = emissivity_clear_sky * (1 - np.power(N, 2)) + cloud_emissivity * np.power(N, 2)
         LWin = emissivity * sigma * np.power(T2, 4.0)
     
