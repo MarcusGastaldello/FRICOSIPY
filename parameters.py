@@ -93,6 +93,8 @@ MO550_intercept_regression_coeff = 1.042        # (Ligtenberg et al. 2011) MO in
 MO550_gradient_regression_coeff = 0.0916        # (Ligtenberg et al. 2011) MO gradient  regression coefficient for densities < 550 kg m-3 (default Ligtenberg (Antarctica) = 0.151 ; alternative - Kuipers Munneke (Greenland) = 0.0916)
 MO830_intercept_regression_coeff = 1.734        # (Ligtenberg et al. 2011) MO intercept regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 2.366 ; alternative - Kuipers Munneke (Greenland) = 1.734)
 MO830_gradient_regression_coeff = 0.2039        # (Ligtenberg et al. 2011) MO gradient  regression coefficient for densities > 550 kg m-3 (default Ligtenberg (Antarctica) = 0.293 ; alternative - Kuipers Munneke (Greenland) = 0.2039)
+densification_transition_min = 530              # (Hybrid) Densification minimum threshold (Anderson, 1976 method used below this value for low density 'snow'; weighted linear transition above)
+densification_transition_max = 570              # (Hybrid) Densification maximum threshold (Ligtenberg et al. 2011 method used above this value for high density 'firn'; weighted linear transition below)
 
 # ============================ #
 # SUBSURFACE REMESHING OPTIONS 
