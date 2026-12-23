@@ -190,8 +190,8 @@ def method_hybrid(GRID,dt,accumulation):
                     base_snow_viscosity                 ::    Base snow viscosity [Pa s]
                     MO830_intercept_regression_coeff    ::    MO intercept regression coefficient for densities > 550 kg m-3 [-]
                     MO830_gradient_regression_coeff     ::    MO gradient  regression coefficient for densities > 550 kg m-3 [-]
-                    densification_transition_min        ::    Densification minimum threshold for scheme transition [kg m-3]
-                    densification_transition_min        ::    Densification maximum threshold for scheme transition [kg m-3]
+                    densification_transition_min        ::    Densification minimum threshold for method transition [kg m-3]
+                    densification_transition_max        ::    Densification maximum threshold for method transition [kg m-3]
                     
         Input:
                     GRID             ::    Subsurface GRID variables -->
