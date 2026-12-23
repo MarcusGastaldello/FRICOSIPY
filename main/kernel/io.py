@@ -212,11 +212,11 @@ class IOClass:
         # Global attributes from parameters.py
 
         # Model Parameterisations:
+        
         ## (Surface Energy Balance):
         self.RESULT.attrs['Albedo_method'] = albedo_method
-        self.RESULT.attrs['Dry_densification_method'] = dry_densification_method
         self.RESULT.attrs['Penetrating_radiation_method'] = penetrating_radiation_method
-        self.RESULT.attrs['Roughness_method'] = surface_roughness_method
+        self.RESULT.attrs['Surface_roughness_method'] = surface_roughness_method
         self.RESULT.attrs['Saturation_vapour_pressure_method'] = saturation_vapour_pressure_method
 
         ## (Multi-layer Subsurface Model):
@@ -227,7 +227,9 @@ class IOClass:
         self.RESULT.attrs['Standard_percolation_method'] = standard_percolation_method
         self.RESULT.attrs['Preferential_percolation_method'] = preferential_percolation_method
         self.RESULT.attrs['Hydraulic_conductivity_method'] = hydraulic_conductivity_method
-        self.RESULT.attrs['Irreducible_water_content_method'] = irreducible_water_content_method 
+        self.RESULT.attrs['Irreducible_water_content_method'] = irreducible_water_content_method
+        self.RESULT.attrs['Snow_firn_densification_method'] = snow_firn_densification_method
+        self.RESULT.attrs['Ice_densification_method'] = ice_densification_method
         self.RESULT.attrs['Snow_metamorphism_method'] = snow_metamorphism_method
 
         # General Model Parameters:
@@ -285,13 +287,13 @@ class IOClass:
             self.RESULT.attrs['Characteristic_preferential_percolation_depth'] = preferential_percolation_depth
         if irreducible_water_content_method == 'constant':
             self.RESULT.attrs['Constant_irreducible_water_content'] = constant_irreducible_water_content
-        if dry_densification_method == 'Anderson76:
+        if snow_firn_densification_method == 'Anderson76:
             self.RESULT.attrs['Snow_settling_rate_coeff'] = snow_settling_rate_coeff
             self.RESULT.attrs['Snow_settling_density_threshold'] = snow_settling_density_threshold
             self.RESULT.attrs['Base_snow_viscosity'] = base_snow_viscosity
             self.RESULT.attrs['Snow_viscosity_temperature_coeff'] = snow_viscosity_temperature_coeff
             self.RESULT.attrs['Snow_viscosity_density_coeff'] = snow_viscosity_density_coeff
-        elif dry_densification_method == 'Ligtenberg11':
+        elif snow_firn_densification_method == 'Ligtenberg11':
             self.RESULT.attrs['MO550_intercept_regression_coeff'] = MO550_intercept_regression_coeff
             self.RESULT.attrs['MO550_gradient_regression_coeff'] = MO550_gradient_regression_coeff
             self.RESULT.attrs['MO830_intercept_regression_coeff'] = MO830_intercept_regression_coeff
