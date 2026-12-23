@@ -544,7 +544,7 @@ def fricosipy_core(STATIC, METEO, ILLUMINATION, indY, indX, nt):
         # MASS BALANCE
         # ============ #
 
-        surface_mass_balance = SNOWFALL * (density_fresh_snow / water_density) + deposition - evaporation - sublimation - surface_melt
+        surface_mass_balance = SNOWFALL * (fresh_snow_density / water_density) + deposition - evaporation - sublimation - surface_melt
         mass_balance = surface_mass_balance - subsurface_melt + water_refrozen + ((np.array(GRID.get_liquid_water_content()) * np.array(GRID.get_height())).sum() - water_content)
         water_content = (np.array(GRID.get_liquid_water_content()) * np.array(GRID.get_height())).sum()
         cumulative_mass_balance +=  mass_balance
